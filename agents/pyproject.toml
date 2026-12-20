@@ -20,7 +20,7 @@ dependencies = [
   "starlette==1.10.0",
   "httpx==0.28.1",
   "mcp==1.26.0",
-  "lxml==6.0.2",
+  "lxml==6.1.0",
 ]
 
 [dependency-groups]
