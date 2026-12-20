@@ -1,4 +1,4 @@
-FROM docker.io/library/node:24-bookworm-slim AS ui
+FROM docker.io/library/node:25-bookworm-slim AS ui
 WORKDIR /build
 COPY package.json package-lock.json ./
 COPY apps/portal/package.json apps/portal/package.json
