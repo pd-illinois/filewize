@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@azure/msal-browser": "5.29.1",
-    "@microsoft/teams-js": "2.59.0",
+    "@microsoft/teams-js": "2.60.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
