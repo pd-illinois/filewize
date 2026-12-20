@@ -237,7 +237,7 @@ opentelemetry-instrumentation-dbapi==0.66b2
     # via opentelemetry-instrumentation-psycopg2
 opentelemetry-instrumentation-django==0.66b2
     # via microsoft-opentelemetry
-opentelemetry-instrumentation-fastapi==0.66b2
+opentelemetry-instrumentation-fastapi==0.67b1
     # via microsoft-opentelemetry
 opentelemetry-instrumentation-flask==0.66b2
     # via microsoft-opentelemetry
