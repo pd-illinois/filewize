@@ -19,7 +19,7 @@ dependencies = [
   "pydantic==2.13.4",
   "starlette==1.10.0",
   "httpx==0.28.1",
-  "mcp==1.26.0",
+  "mcp==2.3.0",
   "lxml==6.0.2",
 ]
 
