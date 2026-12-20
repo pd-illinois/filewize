@@ -412,7 +412,7 @@ typing-inspection==0.4.5
     #   mcp
     #   pydantic
     #   pydantic-settings
-urllib3==2.8.0
+urllib3==2.8.1
     # via requests
 uvicorn==0.54.0
     # via mcp
