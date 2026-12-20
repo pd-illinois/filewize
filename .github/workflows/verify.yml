@@ -36,7 +36,11 @@ jobs:
       - run: npm ci
       - run: .venv/bin/ruff check backend
       - run: .venv/bin/ruff format --check backend
-      - run: npm run test:postgres
+      - name: Backend tests (embedded PostgreSQL)
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:postgres -- --tb=short -p no:cacheprovider 2>&1 | tail -n 120
       - name: Agent unit tests
         working-directory: agents
         run: |
