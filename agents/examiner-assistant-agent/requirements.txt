@@ -44,7 +44,7 @@ isodate==0.7.2
 jiter==0.17.0
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-mcp==1.30.0
+mcp==2.3.0
 microsoft-agents-activity==1.4.0
 microsoft-agents-authentication-msal==1.4.0
 microsoft-agents-hosting-core==1.4.0
