@@ -15,7 +15,7 @@ concurrency:
 jobs:
   foundation:
     name: Backend, portal and agents
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -29,31 +29,30 @@ jobs:
       - name: Restore Python environment
         run: |
           python -m venv .venv
-          python -m pip --python .venv\Scripts\python.exe install -r requirements.lock
-          python -m pip --python .venv\Scripts\python.exe install --no-deps -e .
-          python -m pip wheel --no-deps --wheel-dir .local\agent-wheels .\agents
-          python -m pip --python .venv\Scripts\python.exe install --find-links .local\agent-wheels -e ".[agent-bindings]"
+          .venv/bin/python -m pip install -r requirements.lock
+          .venv/bin/python -m pip install --no-deps -e .
+          python -m pip wheel --no-deps --wheel-dir .local/agent-wheels ./agents
+          .venv/bin/python -m pip install --find-links .local/agent-wheels -e ".[agent-bindings]"
       - run: npm ci
-      - run: .venv\Scripts\ruff.exe check backend
-      - run: .venv\Scripts\ruff.exe format --check backend
+      - run: .venv/bin/ruff check backend
+      - run: .venv/bin/ruff format --check backend
       - run: npm run test:postgres
       - name: Agent unit tests
         working-directory: agents
         run: |
-          ..\.venv\Scripts\python.exe -m pip install "pytest>=9,<10" "pytest-asyncio>=1,<2"
-          ..\.venv\Scripts\python.exe -m pytest -q
+          ../.venv/bin/python -m pip install "pytest>=9,<10" "pytest-asyncio>=1,<2"
+          ../.venv/bin/python -m pytest -q
       - name: Generate contract artifacts
         run: |
-          .venv\Scripts\filewize.exe schema
+          .venv/bin/filewize schema
           npx --no-install openapi-typescript contracts/openapi.json -o apps/portal/src/api.generated.ts
           git --no-pager diff --exit-code -- contracts apps/portal/src/api.generated.ts
       - run: npm run build
       - run: npm test
       - name: Check Functions package
         run: |
-          .venv\Scripts\python.exe tools\package-workflow.py
-          .venv\Scripts\python.exe -c "from filewize.cloud.functions import app; assert len(app.get_functions()) == 4"
-
+          .venv/bin/python tools/package-workflow.py
+          .venv/bin/python -c "from filewize.cloud.functions import app; assert len(app.get_functions()) == 4"
   bicep:
     name: Bicep build and lint
     runs-on: ubuntu-latest
