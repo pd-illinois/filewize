@@ -26,7 +26,7 @@ attrs==26.1.0
     #   aiohttp
     #   jsonschema
     #   referencing
-azure-ai-agentserver-activity==1.0.0b3
+azure-ai-agentserver-activity==1.0.0
     # via filewize-hosted-agents (agents/pyproject.toml)
 azure-ai-agentserver-core==2.2.0b1
     # via
