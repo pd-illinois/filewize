@@ -265,7 +265,7 @@ opentelemetry-proto==1.45.2
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-resource-detector-azure==0.3.0
+opentelemetry-resource-detector-azure==0.4.0
     # via microsoft-opentelemetry
 opentelemetry-sdk==1.45.2
     # via
