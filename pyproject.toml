@@ -28,7 +28,7 @@ dependencies = [
 agent-bindings = ["filewize-hosted-agents==0.1.29"]
 
 [dependency-groups]
-dev = ["pytest>=9,<10", "httpx>=0.28,<1", "ruff>=0.14,<1"]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1.5,<2", "httpx>=0.28,<1", "ruff>=0.14,<1"]
 
 [project.scripts]
 filewize = "filewize.cli:main"
