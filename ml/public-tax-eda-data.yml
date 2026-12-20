@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: filewize_irs2023_pa_zip
+version: sha256-60bec759d35208b6814a80bc0c5ff175e08d2c293
+type: uri_file
+description: Official IRS PA 2023 ZIP aggregate workbook; no personal fraud labels.
+path: azureml://datastores/admitted_raw/paths/irs/2023/pa/60bec759d35208b6814a80bc0c5ff175e08d2c293e4db64290bf64623b519a36/23zp39pa.xlsx
+tags:
+  sha256: 60bec759d35208b6814a80bc0c5ff175e08d2c293e4db64290bf64623b519a36
+  classification: public-aggregate-context
+  training: not-authorized

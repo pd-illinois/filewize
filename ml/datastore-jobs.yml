@@ -1,0 +1,7 @@
+$schema: https://azuremlschemas.azureedge.net/latest/azureBlob.schema.json
+name: ml_jobs
+type: azure_blob
+account_name: ${ML_STORAGE_NAME}
+container_name: ml-jobs
+protocol: https
+description: Isolated job code and outputs, separate from admitted raw inputs.

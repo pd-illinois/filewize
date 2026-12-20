@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+.local
+node_modules
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+backend/tests
+agents
+docs
+.azure

@@ -1,0 +1,36 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+name: filewize-irs-pa-eda-20261118-01
+experiment_name: filewize-public-data-eda
+display_name: Profile rights-qualified IRS PA 2023 workbook
+description: One bounded CPU EDA run, no training or AutoML; application sample excluded.
+settings:
+  default_compute: azureml:eda-cpu
+  default_datastore: azureml:ml_jobs
+  continue_on_step_failure: false
+  force_rerun: true
+inputs:
+  snapshot:
+    type: uri_file
+    path: azureml:filewize_irs2023_pa_zip:sha256-60bec759d35208b6814a80bc0c5ff175e08d2c293
+outputs:
+  profile:
+    type: uri_folder
+    mode: upload
+jobs:
+  profile:
+    type: command
+    component: azureml:filewize_public_tax_xlsx_eda:1
+    identity:
+      type: managed
+    resources:
+      instance_count: 1
+    limits:
+      timeout: 900
+    inputs:
+      snapshot:
+        path: ${{parent.inputs.snapshot}}
+        mode: download
+      expected_sha256: 60bec759d35208b6814a80bc0c5ff175e08d2c293e4db64290bf64623b519a36
+    outputs:
+      profile: ${{parent.outputs.profile}}

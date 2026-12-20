@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "filewize"
+version = "0.1.0"
+description = "Synthetic tax-defense case foundation"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi>=0.121,<1",
+  "uvicorn>=0.38,<1",
+  "pydantic-settings>=2.12,<3",
+  "psycopg[binary]>=3.2,<4",
+  "PyJWT[crypto]>=2.10,<3",
+  "azure-identity>=1.25,<2",
+  "azure-ai-documentintelligence>=1.0,<2",
+  "azure-servicebus>=7.14,<8",
+  "azure-storage-blob>=12.27,<13",
+  "azure-data-tables>=12.7,<13",
+  "azure-functions>=1.24,<1.26",
+  "azure-functions-durable>=1.4,<2",
+  "mcp>=1.26,<2",
+  "python-docx>=1.2,<2",
+]
+
+[project.optional-dependencies]
+agent-bindings = ["filewize-hosted-agents==0.1.29"]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "httpx>=0.28,<1", "ruff>=0.14,<1"]
+
+[project.scripts]
+filewize = "filewize.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/filewize"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

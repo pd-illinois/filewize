@@ -1,0 +1,15 @@
+**
+!pyproject.toml
+!backend/
+!backend/filewize/
+!backend/filewize/**
+!agents/
+!agents/pyproject.toml
+!agents/filewize_agents/
+!agents/filewize_agents/**
+!services/
+!services/taxpayer/
+!services/taxpayer/requirements.lock
+**/.env
+**/.env.*
+**/__pycache__

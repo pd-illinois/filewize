@@ -1,0 +1,22 @@
+$schema: https://azuremlschemas.azureedge.net/latest/workspace.schema.json
+name: ${ML_WORKSPACE_NAME}
+location: ${AZURE_LOCATION}
+display_name: Filewize public data foundation
+description: Admitted IRS aggregate profiling only; no training or application execution.
+storage_account: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.Storage/storageAccounts/${ML_STORAGE_NAME}
+key_vault: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.KeyVault/vaults/${ML_KEY_VAULT_NAME}
+application_insights: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.Insights/components/${ML_APP_INSIGHTS_NAME}
+identity:
+  type: user_assigned
+  user_assigned_identities:
+    /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/${ML_IDENTITY_NAME}: {}
+primary_user_assigned_identity: /subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/${ML_IDENTITY_NAME}
+system_datastores_auth_mode: identity
+public_network_access: enabled
+managed_network:
+  isolation_mode: disabled
+allow_roleassignment_on_rg: false
+tags:
+  project: filewize-v2
+  workstream: public-data-foundation
+  dataClassification: public-aggregate-only

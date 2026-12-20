@@ -1,0 +1,8 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: fw-doc-tamper-synthetic
+description: Synthetic IDNet-PA document-manipulation screen; advisory only, not identity proof.
+auth_mode: aad_token
+public_network_access: enabled
+tags:
+  data_scope: synthetic_demo_only
+  model: idnet-pa-document-tampering-cnn

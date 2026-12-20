@@ -1,0 +1,35 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+experiment_name: filewize-public-data-foundation
+display_name: Profile pinned IRS Alabama aggregate pilot
+description: One bounded CPU profiling step; no training or AutoML.
+settings:
+  default_compute: azureml:eda-cpu
+  default_datastore: azureml:ml_jobs
+  continue_on_step_failure: false
+  force_rerun: true
+inputs:
+  snapshot:
+    type: uri_file
+    path: azureml:filewize_irs2023_al_aggregate:sha256-c7f4bf72da8a1c3b0cfc1494b9923aa1cac224f3
+outputs:
+  profile:
+    type: uri_folder
+    mode: upload
+jobs:
+  profile:
+    type: command
+    component: azureml:filewize_irs_aggregate_profile:1
+    identity:
+      type: managed
+    resources:
+      instance_count: 1
+    limits:
+      timeout: 900
+    inputs:
+      snapshot:
+        path: ${{parent.inputs.snapshot}}
+        mode: download
+      expected_sha256: c7f4bf72da8a1c3b0cfc1494b9923aa1cac224f3ffa1a80be447673a50b5e695
+    outputs:
+      profile: ${{parent.outputs.profile}}

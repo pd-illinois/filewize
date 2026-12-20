@@ -1,0 +1,77 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.tsbuildinfo
+.local/
+coverage/
+*.log
+
+# Content that must never be published: internal docs, archives, datasets, sample documents.
+/docs/
+/samples/
+/data/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.docx
+*.pptx
+*.xlsx
+*.csv
+*.parquet
+*.pdf
+.archify/
+*.delivery.json
+
+# Images are not tracked (ID/licence/sample documents must never be committed).
+# Only the project's own brand assets are allowed.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.heic
+*.svg
+!/apps/portal/public/brand/
+!/apps/portal/public/brand/*.png
+!/apps/portal/public/brand/*.svg
+
+# Local Azure environment state, identity registrations and deployment parameters.
+.azure/
+.playwright-mcp/
+mlruns/
+filewize-examiner.zip
+~$*
+.copilot/
+.agents/
+
+# Acquired and generated fraud-scoring datasets stay local.
+ml/fraud_scoring/data/raw/*
+!ml/fraud_scoring/data/raw/.gitkeep
+ml/fraud_scoring/data/processed/*
+!ml/fraud_scoring/data/processed/.gitkeep
+ml/fraud_scoring/data/synthetic/*
+!ml/fraud_scoring/data/synthetic/.gitkeep
+ml/fraud_scoring/outputs/*
+!ml/fraud_scoring/outputs/.gitkeep
+
+# Local identity-document data must remain outside Git.
+ml/id_verification/pa/pennsylvania_dl/
+data/pa.zip
+data/verification/manifest.csv
+data/verification/split.csv
+data/verification/dev_subset/
+
+# Gated Face liveness SDK; fetched by tools/fetch-face-sdk.mjs, not redistributed.
+apps/portal/public/face-sdk/
+apps/portal/public/facelivenessdetector-assets/

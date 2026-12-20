@@ -1,0 +1,8 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: fw-fraud-scoring-synthetic
+description: Synthetic-only fraud scoring prototype; not approved for taxpayer decisions.
+auth_mode: aad_token
+public_network_access: enabled
+tags:
+  data_scope: synthetic_demo_only
+  feature_schema: tax-fraud-features-v1

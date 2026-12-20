@@ -1,0 +1,17 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: fw-fraud-scoring-synthetic
+model: azureml:fraud-scoring-synthetic-automl:1
+code_configuration:
+  code: ../../src
+  scoring_script: fraud_scoring/inference/score.py
+environment:
+  name: fraud-scoring-automl-inference-v1
+  image: mcr.microsoft.com/azureml/curated/ai-ml-automl:41
+  conda_file: inference-conda.yml
+instance_type: Standard_DS2_v2
+instance_count: 1
+app_insights_enabled: false
+request_settings:
+  request_timeout_ms: 5000
+  max_concurrent_requests_per_instance: 1

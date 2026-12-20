@@ -1,0 +1,21 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: filewize_public_tax_xlsx_eda
+version: 1
+type: command
+display_name: Read-only IRS PA XLSX descriptive EDA
+description: Strict checksum, disclosure formats, total/detail separation; no model training.
+is_deterministic: true
+code: azureml:/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.MachineLearningServices/workspaces/${ML_WORKSPACE_NAME}/codes/filewize_public_tax_xlsx_eda_code/versions/1
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/58
+inputs:
+  snapshot:
+    type: uri_file
+  expected_sha256:
+    type: string
+outputs:
+  profile:
+    type: uri_folder
+command: >-
+  python profile.py --input ${{inputs.snapshot}}
+  --expected-sha256 ${{inputs.expected_sha256}}
+  --output ${{outputs.profile}}

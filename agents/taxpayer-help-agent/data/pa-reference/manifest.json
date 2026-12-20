@@ -1,0 +1,113 @@
+{
+  "name": "pa-tax-reference",
+  "purpose": "Curated public Pennsylvania personal income tax references for the TaxPayer Help Agent (synthetic educational prototype). General information only; not tax or legal advice.",
+  "jurisdiction": "Pennsylvania",
+  "publisher": "Pennsylvania Department of Revenue (pa.gov)",
+  "permitted_use_note": "UNVERIFIED. The pa.gov pages reviewed (privacy policy, disclaimer) state no explicit reuse licence for Commonwealth tax content. Used here only as public reference material for an educational prototype. Confirm permitted use before any wider distribution. Corpus files are not committed to Git.",
+  "tax_year_note": "Tax-year-specific facts (rates, deadlines, line numbers) come from the 2025 PA-40 instructions and pages current at retrieval. The agent must cite the source and tell users to confirm against the current official page.",
+  "excluded_sources": [
+    {
+      "source_url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/id-validation",
+      "reason": "Describes the real department's identity-validation letters and a knowledge-based quiz. This prototype's verification workflow is different and must not use knowledge-based questions as identity proof; answering from it could mislead users. Revisit with the user before including."
+    }
+  ],
+  "documents": [
+    {
+      "file": "pa-40-instructions-2025.pdf",
+      "title": "2025 Pennsylvania Personal Income Tax Return Instructions (PA-40 IN)",
+      "source_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf",
+      "format": "pdf",
+      "topics": [
+        "filing",
+        "rates",
+        "refunds",
+        "estimated payments",
+        "withholding",
+        "credits"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "e8996504a4302a65055e697ba6301a3e41a411a4802645a5fc5f653f7538c172",
+      "bytes": 883846
+    },
+    {
+      "file": "pit-overview.txt",
+      "title": "Personal Income Tax overview",
+      "source_url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax",
+      "format": "html",
+      "topics": [
+        "rate",
+        "classes of income",
+        "who must file"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "fed684bc5838d3963caad5d8b2027bc65b5685038fdd8faa311b3c9be70d1eef",
+      "bytes": 4231
+    },
+    {
+      "file": "pit-guide-filing-requirements.txt",
+      "title": "PA Personal Income Tax Guide: Brief overview and filing requirements",
+      "source_url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/brief-overview-and-filing-requirements",
+      "format": "html",
+      "topics": [
+        "filing requirements",
+        "residency"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "362d13fb8b624d90283095cb2eea6b76753d4395cfa8cbdf5175d297c5000b0b",
+      "bytes": 29548
+    },
+    {
+      "file": "pit-guide-deductions-credits.txt",
+      "title": "PA Personal Income Tax Guide: Deductions and credits",
+      "source_url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/deductions-and-credits",
+      "format": "html",
+      "topics": [
+        "deductions",
+        "credits"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "a5cc7932b80e1e220aeb9f8fec3185cf58157a8701a2bf5d457ed8173fc53fbb",
+      "bytes": 23011
+    },
+    {
+      "file": "pit-guide-withholding-estimated-payments.txt",
+      "title": "PA Personal Income Tax Guide: Withholding, estimated payments, penalties and interest",
+      "source_url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/income-subject-withholding-estimated-payments-penalties-interest-other-additions",
+      "format": "html",
+      "topics": [
+        "withholding",
+        "estimated payments",
+        "penalties",
+        "interest"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "765e603aa81ee88ee564c4530eda3cbb434eb424429a34af667abcaf9dad2ca9",
+      "bytes": 69018
+    },
+    {
+      "file": "pit-tax-forgiveness.txt",
+      "title": "Tax Forgiveness",
+      "source_url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness",
+      "format": "html",
+      "topics": [
+        "tax forgiveness",
+        "eligibility"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "873e63ca91b7aea2f0211e8396a23e6dc0842d481e3d1fb8e180d3d812ecafc8",
+      "bytes": 19977
+    },
+    {
+      "file": "phishing-alert-refund-scam.txt",
+      "title": "Phishing alert: fraudulent texts target Pennsylvanians in refund scam",
+      "source_url": "https://www.pa.gov/agencies/revenue/newsroom/phishing-alert--fraudulent-texts-target-pennsylvanians-in-refund-scam",
+      "format": "html",
+      "topics": [
+        "scam awareness"
+      ],
+      "retrieved_on": "2026-12-11",
+      "sha256": "723f61475f4161c3b67c1a19487b73a7ef0d62c3d2bdac88673c3d5cda607564",
+      "bytes": 2784
+    }
+  ]
+}

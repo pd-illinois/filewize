@@ -1,0 +1,15 @@
+name: idnet-tamper-cpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.5.1
+      - torchvision==0.20.1
+      - numpy==1.26.4
+      - pillow==10.4.0
+      - scikit-learn==1.5.2
+      - joblib==1.4.2
+      - pydantic==2.9.2

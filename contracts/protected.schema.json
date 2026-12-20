@@ -1,0 +1,803 @@
+{
+  "$defs": {
+    "CaseSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "format": "uuid",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "examiner_id": {
+          "format": "uuid",
+          "title": "Examiner Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/CaseState"
+        },
+        "filing": {
+          "$ref": "#/$defs/Filing"
+        },
+        "holds": {
+          "items": {
+            "enum": [
+              "identity",
+              "other"
+            ],
+            "type": "string"
+          },
+          "title": "Holds",
+          "type": "array"
+        },
+        "duplicate_check": {
+          "enum": [
+            "clear",
+            "unavailable",
+            "duplicate"
+          ],
+          "title": "Duplicate Check",
+          "type": "string"
+        },
+        "simulation_enabled": {
+          "title": "Simulation Enabled",
+          "type": "boolean"
+        },
+        "state_updated_at": {
+          "format": "date-time",
+          "title": "State Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "case_id",
+        "command_id",
+        "record_version",
+        "inputs",
+        "examiner_id",
+        "state",
+        "filing",
+        "holds",
+        "duplicate_check",
+        "simulation_enabled",
+        "state_updated_at"
+      ],
+      "title": "CaseSnapshot",
+      "type": "object"
+    },
+    "CaseState": {
+      "enum": [
+        "Submitted",
+        "Assessing",
+        "AwaitingTaxpayer",
+        "NeedsExaminerReview",
+        "DecisionRecorded",
+        "ExecutionPending",
+        "HoldReleased",
+        "Held"
+      ],
+      "title": "CaseState",
+      "type": "string"
+    },
+    "ClaimInformation": {
+      "additionalProperties": false,
+      "properties": {
+        "full_name": {
+          "maxLength": 160,
+          "minLength": 2,
+          "pattern": "\\S",
+          "title": "Full Name",
+          "type": "string"
+        },
+        "address": {
+          "maxLength": 500,
+          "minLength": 5,
+          "pattern": "\\S",
+          "title": "Address",
+          "type": "string"
+        },
+        "total_income_cents": {
+          "maximum": 100000000000,
+          "minimum": 0,
+          "title": "Total Income Cents",
+          "type": "integer"
+        },
+        "state_refund_cents": {
+          "maximum": 100000000,
+          "minimum": 0,
+          "title": "State Refund Cents",
+          "type": "integer"
+        },
+        "tax_year": {
+          "maximum": 2030,
+          "minimum": 2020,
+          "title": "Tax Year",
+          "type": "integer"
+        },
+        "date_of_birth": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Of Birth"
+        }
+      },
+      "required": [
+        "full_name",
+        "address",
+        "total_income_cents",
+        "state_refund_cents",
+        "tax_year"
+      ],
+      "title": "ClaimInformation",
+      "type": "object"
+    },
+    "DocumentType": {
+      "enum": [
+        "w2",
+        "pa40",
+        "driver_license"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    },
+    "ExaminerSubmission": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/TaxpayerCase"
+        },
+        "examiner_id": {
+          "format": "uuid",
+          "title": "Examiner Id",
+          "type": "string"
+        },
+        "confirmed_information": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimInformation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_refund_cents": {
+          "title": "Requested Refund Cents",
+          "type": "integer"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/SubmissionDocument"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "notify": {
+          "default": true,
+          "title": "Notify",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case",
+        "examiner_id",
+        "confirmed_information",
+        "requested_refund_cents",
+        "documents"
+      ],
+      "title": "ExaminerSubmission",
+      "type": "object"
+    },
+    "ExecutionAuthorized": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "execution.authorized.v1",
+          "default": "execution.authorized.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "policy_decision_id": {
+          "format": "uuid",
+          "title": "Policy Decision Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "release_hold_simulated",
+          "default": "release_hold_simulated",
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "request_id",
+        "operation_id",
+        "record_version",
+        "inputs",
+        "policy_decision_id"
+      ],
+      "title": "ExecutionAuthorized",
+      "type": "object"
+    },
+    "Filing": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "synthetic_reference": {
+          "pattern": "^SYN-[A-Z0-9-]{3,48}$",
+          "title": "Synthetic Reference",
+          "type": "string"
+        },
+        "tax_year": {
+          "maximum": 2030,
+          "minimum": 2020,
+          "title": "Tax Year",
+          "type": "integer"
+        },
+        "requested_refund_cents": {
+          "maximum": 100000000,
+          "minimum": 0,
+          "title": "Requested Refund Cents",
+          "type": "integer"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "simulation_scenario": {
+          "default": "unavailable",
+          "enum": [
+            "unavailable",
+            "clean_eligible",
+            "high_risk",
+            "missing_document",
+            "proofing_failed",
+            "provider_outage",
+            "conflicting_evidence",
+            "challenge_failed",
+            "challenge_expired",
+            "challenge_unavailable"
+          ],
+          "title": "Simulation Scenario",
+          "type": "string"
+        },
+        "documents": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Documents",
+          "type": "array"
+        },
+        "review_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Id"
+        },
+        "confirmed_information": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimInformation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "information_confirmed": {
+          "anyOf": [
+            {
+              "const": true,
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Information Confirmed"
+        },
+        "face_draft_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face Draft Id"
+        }
+      },
+      "required": [
+        "synthetic_reference",
+        "tax_year",
+        "requested_refund_cents"
+      ],
+      "title": "Filing",
+      "type": "object"
+    },
+    "InputVersions": {
+      "additionalProperties": false,
+      "properties": {
+        "filing": {
+          "minimum": 1,
+          "title": "Filing",
+          "type": "integer"
+        },
+        "evidence": {
+          "minimum": 1,
+          "title": "Evidence",
+          "type": "integer"
+        },
+        "proofing_requirement": {
+          "minimum": 1,
+          "title": "Proofing Requirement",
+          "type": "integer"
+        },
+        "policy": {
+          "pattern": "^[a-zA-Z0-9._-]{1,80}$",
+          "title": "Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filing",
+        "evidence",
+        "proofing_requirement",
+        "policy"
+      ],
+      "title": "InputVersions",
+      "type": "object"
+    },
+    "PolicyDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision_id": {
+          "format": "uuid",
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "format": "uuid",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "risk_id": {
+          "format": "uuid",
+          "title": "Risk Id",
+          "type": "string"
+        },
+        "verification_id": {
+          "format": "uuid",
+          "title": "Verification Id",
+          "type": "string"
+        },
+        "policy_version": {
+          "const": "synthetic-v1",
+          "default": "synthetic-v1",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "release_hold_simulated",
+            "review",
+            "pending"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "synthetic_eligible",
+            "high_risk",
+            "human_approval_required",
+            "missing_evidence",
+            "proofing_not_passed",
+            "challenge_not_passed",
+            "challenge_unavailable",
+            "dependency_unavailable",
+            "policy_disabled",
+            "incompatible_inputs",
+            "outstanding_holds",
+            "duplicate_not_clear",
+            "authorized_examiner_release",
+            "auto_release_low_risk"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "human_decision_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Decision Id"
+        },
+        "demo_duplicate_waived": {
+          "default": false,
+          "title": "Demo Duplicate Waived",
+          "type": "boolean"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "decision_id",
+        "case_id",
+        "snapshot_id",
+        "record_version",
+        "inputs",
+        "risk_id",
+        "verification_id",
+        "action",
+        "reason"
+      ],
+      "title": "PolicyDecision",
+      "type": "object"
+    },
+    "SimulatedReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "authorization_id": {
+          "format": "uuid",
+          "title": "Authorization Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "policy_decision_id": {
+          "format": "uuid",
+          "title": "Policy Decision Id",
+          "type": "string"
+        },
+        "executed_at": {
+          "format": "date-time",
+          "title": "Executed At",
+          "type": "string"
+        },
+        "effect": {
+          "const": "synthetic_hold_released",
+          "default": "synthetic_hold_released",
+          "title": "Effect",
+          "type": "string"
+        },
+        "refund_paid": {
+          "const": false,
+          "default": false,
+          "title": "Refund Paid",
+          "type": "boolean"
+        },
+        "demo_duplicate_waived": {
+          "default": false,
+          "title": "Demo Duplicate Waived",
+          "type": "boolean"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "operation_id",
+        "authorization_id",
+        "case_id",
+        "inputs",
+        "policy_decision_id",
+        "executed_at"
+      ],
+      "title": "SimulatedReceipt",
+      "type": "object"
+    },
+    "SubmissionDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "$ref": "#/$defs/DocumentType"
+        },
+        "content_type": {
+          "enum": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg"
+          ],
+          "title": "Content Type",
+          "type": "string"
+        },
+        "size_bytes": {
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "scan_status": {
+          "const": "not_scanned",
+          "default": "not_scanned",
+          "title": "Scan Status",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "taxpayer_id": {
+          "format": "uuid",
+          "title": "Taxpayer Id",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "content_type",
+        "size_bytes",
+        "taxpayer_id",
+        "content_sha256"
+      ],
+      "title": "SubmissionDocument",
+      "type": "object"
+    },
+    "TaxpayerCase": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "synthetic_reference": {
+          "title": "Synthetic Reference",
+          "type": "string"
+        },
+        "claim_reference": {
+          "title": "Claim Reference",
+          "type": "string"
+        },
+        "tax_year": {
+          "title": "Tax Year",
+          "type": "integer"
+        },
+        "submitted_at": {
+          "format": "date-time",
+          "title": "Submitted At",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/CaseState"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "delivery": {
+          "enum": [
+            "pending",
+            "published",
+            "expired"
+          ],
+          "title": "Delivery",
+          "type": "string"
+        },
+        "next_step": {
+          "title": "Next Step",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "synthetic_reference",
+        "claim_reference",
+        "tax_year",
+        "submitted_at",
+        "state",
+        "record_version",
+        "delivery",
+        "next_step",
+        "updated_at"
+      ],
+      "title": "TaxpayerCase",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CaseSnapshot"
+    },
+    {
+      "$ref": "#/$defs/PolicyDecision"
+    },
+    {
+      "$ref": "#/$defs/SimulatedReceipt"
+    },
+    {
+      "$ref": "#/$defs/ExecutionAuthorized"
+    },
+    {
+      "$ref": "#/$defs/ExaminerSubmission"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+#
+# Hosted Foundry agents (preview). Every ${VAR} is an azd environment value that
+# is produced by `azd provision` (see the repository root azure.yaml and
+# scripts/deploy) or set by the operator with `azd env set`.
+
+infra:
+    provider: microsoft.foundry
+name: filewize-hosted-agents
+requiredVersions:
+    azd: '>=1.32.0'
+    extensions:
+        azure.ai.agents: '>=1.0.0-beta.16'
+services:
+    filewize-examiner-assistant:
+        activity:
+            digitalWorkerType: m365
+            publish:
+                publishScope: tenant
+                canRespondWithoutMention: true
+                appVersion: 1.0.0
+                agentDisplayName: Filewize Examiner Assistant
+                shortDescription: Evidence packages and advisory recommendations for examiners.
+                fullDescription: >
+                    Synthetic-development assistant for the assigned examiner. In a private
+                    chat it assembles an evidence package from the Fraud, Verification and
+                    policy results, gives an advisory recommendation, and reports decision
+                    status through the authenticated case exchange. The examiner records the
+                    decision in the examiner workbench. No real taxpayer information, SSNs or
+                    federal tax information. No case decision, identity assurance, hold
+                    release or refund payment authority.
+                developerName: Filewize
+                developerWebsiteUrl: ${FILEWIZE_EXAMINER_URL}/
+                privacyUrl: ${FILEWIZE_EXAMINER_URL}/teams/privacy.html
+                termsOfUseUrl: ${FILEWIZE_EXAMINER_URL}/teams/terms.html
+        codeConfiguration:
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        description: Evidence packages and advisory recommendations; the examiner decides.
+        displayName: Filewize Examiner Assistant
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+            AZURE_AI_PROJECTS_CONSOLE_LOGGING: "false"
+            AZURE_TRACING_ENABLED: "false"
+            FILEWIZE_SERVICEBUS_NAMESPACE: ${FILEWIZE_SERVICEBUS_NAMESPACE}
+            FILEWIZE_EXAMINER_REQUEST_QUEUE: examiner-assistant-requests
+            FILEWIZE_EXAMINER_REPLY_QUEUE: examiner-assistant-replies
+            FOUNDRY_AGENT365_TRACING_ENABLED: "false"
+            OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+            OTEL_SDK_DISABLED: "true"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: filewize-examiner-assistant
+        project: ./examiner-assistant-agent
+        protocols:
+            - protocol: activity
+              version: 2.0.0
+    filewize-tax-defense:
+        endpoint: ${AZURE_AI_PROJECT_ENDPOINT}
+        host: azure.ai.project
+    filewize-fraud-scoring:
+        activity:
+            digitalWorkerType: m365
+            publish:
+                publishScope: tenant
+                canRespondWithoutMention: true
+                appVersion: 1.0.0
+                agentDisplayName: Filewize Fraud Scoring
+                shortDescription: Synthetic scoring workflow for the assigned examiner.
+                fullDescription: >
+                    Synthetic-development assistant with protected case-scoped reports
+                    for the assigned examiner. Scoring providers and case admission
+                    remain unavailable until verified. No real taxpayer information,
+                    SSNs or federal tax information. No case decision, override,
+                    identity assurance or refund payment authority. Private authorized
+                    chat only; Teams ownership and hiring do not confer case access.
+                developerName: Filewize
+                developerWebsiteUrl: ${FILEWIZE_EXAMINER_URL}/
+                privacyUrl: ${FILEWIZE_EXAMINER_URL}/teams/privacy.html
+                termsOfUseUrl: ${FILEWIZE_EXAMINER_URL}/teams/terms.html
+        codeConfiguration:
+            entryPoint: fraud_scoring.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        description: Examiner-owned hosted scoring workflow; scoring provider unavailable until admitted. No decision authority.
+        displayName: Filewize Fraud Scoring
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+            AZURE_AI_PROJECTS_CONSOLE_LOGGING: "false"
+            AZURE_TRACING_ENABLED: "true"
+            FILEWIZE_BINDING_FACTORY: ${FILEWIZE_BINDING_FACTORY}
+            FILEWIZE_NOTIFICATION_SENDER: ${FILEWIZE_NOTIFICATION_SENDER}
+            FILEWIZE_NOTIFICATION_HUMAN_SENDERS: ${FILEWIZE_NOTIFICATION_HUMAN_SENDERS}
+            FILEWIZE_SERVICEBUS_NAMESPACE: ${FILEWIZE_SERVICEBUS_NAMESPACE}
+            FILEWIZE_AUTHORITY_REQUEST_QUEUE: fraud-hired-authority-requests
+            FILEWIZE_AUTHORITY_REPLY_QUEUE: fraud-hired-authority-replies
+            FILEWIZE_EXAMINER_REQUEST_QUEUE: examiner-assistant-requests
+            FILEWIZE_EXAMINER_REPLY_QUEUE: examiner-assistant-replies
+            FILEWIZE_FRAUD_COLLABORATION_ENABLED: "false"
+            FILEWIZE_COLLEAGUE_ENABLED: "false"
+            FILEWIZE_TOOLBOX_ENDPOINT: ${FILEWIZE_FRAUD_TOOLBOX_ENDPOINT}
+            FILEWIZE_TOOLBOX_TOOL_PREFIX: fraud-tools___
+            FILEWIZE_DISPATCH_NOTIFY_ENABLED: "true"
+            FILEWIZE_DISPATCH_NOTIFY_AGENT_USER_ID: ${FILEWIZE_AGENT_USER_ID}
+            FILEWIZE_DISPATCH_NOTIFY_INSTANCE_ID: ${FILEWIZE_AGENT_INSTANCE_ID}
+            FILEWIZE_DISPATCH_NOTIFY_MANAGER_ID: ${FILEWIZE_EXAMINER_ID}
+            FILEWIZE_DISPATCH_NOTIFY_STATIC_REFERENCE: ${FILEWIZE_DISPATCH_NOTIFY_STATIC_REFERENCE}
+            FILEWIZE_TEAMS_HELP_INGRESS: foundry_bot_service_rbac
+            FILEWIZE_TEAMS_CHAT_ACCESS_ENABLED: "true"
+            FILEWIZE_TEAMS_HELP_MANAGER_ID: ${FILEWIZE_EXAMINER_ID}
+            FILEWIZE_TEAMS_HELP_AGENT_USER_ID: ${FILEWIZE_AGENT_USER_ID}
+            FILEWIZE_TENANT_ID: ${FILEWIZE_TENANT_ID}
+            FOUNDRY_AGENT365_TRACING_ENABLED: "false"
+            OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+            OTEL_SDK_DISABLED: "false"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: filewize-fraud-scoring
+        project: .
+        protocols:
+            - protocol: activity
+              version: 2.0.0
+            - protocol: invocations
+              version: 2.0.0
+    filewize-taxpayer-help:
+        activity:
+            digitalWorkerType: m365
+        codeConfiguration:
+            entryPoint: taxpayer_help.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        description: Publisher-approved taxpayer-safe assistance with independent examiner reports.
+        displayName: Filewize Taxpayer Help
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+            AZURE_AI_PROJECTS_CONSOLE_LOGGING: "false"
+            AZURE_TRACING_ENABLED: "false"
+            FILEWIZE_BINDING_FACTORY: ${FILEWIZE_BINDING_FACTORY}
+            FILEWIZE_SERVICEBUS_NAMESPACE: ${FILEWIZE_SERVICEBUS_NAMESPACE}
+            FILEWIZE_AUTHORITY_REQUEST_QUEUE: help-authority-requests
+            FILEWIZE_AUTHORITY_REPLY_QUEUE: help-authority-replies
+            FILEWIZE_TENANT_ID: ${FILEWIZE_TENANT_ID}
+            FOUNDRY_AGENT365_TRACING_ENABLED: "false"
+            OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+            OTEL_SDK_DISABLED: "true"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: filewize-taxpayer-help
+        project: .
+        protocols:
+            - protocol: activity
+              version: 2.0.0
+            - protocol: invocations
+              version: 2.0.0
+    filewize-taxpayer-help-agent:
+        activity:
+            digitalWorkerType: m365
+            publish:
+                publishScope: tenant
+                canRespondWithoutMention: true
+                appVersion: 1.0.0
+                agentDisplayName: Filewize TaxPayer Help Agent
+                shortDescription: General Pennsylvania tax help; synthetic prototype.
+                fullDescription: >
+                    Synthetic-development assistant that answers general Pennsylvania
+                    tax questions from curated public references using a read-only
+                    Foundry Toolbox. In a private chat it can also report the taxpayer's
+                    own claim status and pending verification request, and open a tracked
+                    inquiry to the assigned examiner, through the authenticated case
+                    exchange. Not tax or legal advice. No real taxpayer information, SSNs or
+                    federal tax information. No case decision, identity assurance,
+                    hold release or refund payment authority.
+                developerName: Filewize
+                developerWebsiteUrl: ${FILEWIZE_EXAMINER_URL}/
+                privacyUrl: ${FILEWIZE_EXAMINER_URL}/teams/privacy.html
+                termsOfUseUrl: ${FILEWIZE_EXAMINER_URL}/teams/terms.html
+        codeConfiguration:
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        description: General Pennsylvania tax help from curated references; no case or decision authority.
+        displayName: Filewize TaxPayer Help Agent
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+            AZURE_AI_PROJECTS_CONSOLE_LOGGING: "false"
+            AZURE_TRACING_ENABLED: "false"
+            TOOLBOX_ENDPOINT: ${TOOLBOX_ENDPOINT}
+            FILEWIZE_SERVICEBUS_NAMESPACE: ${FILEWIZE_SERVICEBUS_NAMESPACE}
+            FILEWIZE_HELP_REQUEST_QUEUE: taxpayer-help-requests
+            FILEWIZE_HELP_REPLY_QUEUE: taxpayer-help-replies
+            FOUNDRY_AGENT365_TRACING_ENABLED: "false"
+            OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+            OTEL_SDK_DISABLED: "true"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: filewize-taxpayer-help-agent
+        project: ./taxpayer-help-agent
+        protocols:
+            - protocol: activity
+              version: 2.0.0
+            - protocol: invocations
+              version: 2.0.0
+    filewize-verification:
+        activity:
+            digitalWorkerType: m365
+            publish:
+                publishScope: tenant
+                canRespondWithoutMention: true
+                appVersion: 1.0.0
+                agentDisplayName: Filewize Verification
+                shortDescription: Synthetic verification workflow for the assigned examiner.
+                fullDescription: >
+                    Synthetic-development assistant for verification and examiner
+                    reporting. Verification providers, case admission and hired
+                    identity bindings remain unavailable until separately verified.
+                    No real taxpayer information, SSNs or federal tax information.
+                    No identity assurance, case decision or refund payment authority.
+                    Hiring does not confer case access.
+                developerName: Filewize
+                developerWebsiteUrl: ${FILEWIZE_EXAMINER_URL}/
+                privacyUrl: ${FILEWIZE_EXAMINER_URL}/teams/privacy.html
+                termsOfUseUrl: ${FILEWIZE_EXAMINER_URL}/teams/terms.html
+        codeConfiguration:
+            entryPoint: verification.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        description: Simulated proofing, scoped evidence and examiner reporting.
+        displayName: Filewize Verification
+        env:
+            AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+            AZURE_AI_PROJECTS_CONSOLE_LOGGING: "false"
+            AZURE_TRACING_ENABLED: "false"
+            FILEWIZE_BINDING_FACTORY: ${FILEWIZE_BINDING_FACTORY}
+            FILEWIZE_NOTIFICATION_SENDER: ${FILEWIZE_NOTIFICATION_SENDER}
+            FILEWIZE_SERVICEBUS_NAMESPACE: ${FILEWIZE_SERVICEBUS_NAMESPACE}
+            FILEWIZE_AUTHORITY_REQUEST_QUEUE: verification-authority-requests
+            FILEWIZE_AUTHORITY_REPLY_QUEUE: verification-authority-replies
+            FILEWIZE_EXAMINER_REQUEST_QUEUE: examiner-assistant-requests
+            FILEWIZE_EXAMINER_REPLY_QUEUE: examiner-assistant-replies
+            FILEWIZE_TENANT_ID: ${FILEWIZE_TENANT_ID}
+            FOUNDRY_AGENT365_TRACING_ENABLED: "false"
+            OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+            OTEL_SDK_DISABLED: "true"
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: filewize-verification
+        project: .
+        protocols:
+            - protocol: activity
+              version: 2.0.0
+            - protocol: invocations
+              version: 2.0.0

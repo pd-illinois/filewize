@@ -1,0 +1,21 @@
+{
+  "description": "INACTIVE SHAPE REFERENCE: hired target plus authenticated Activity input/context adaptation are unverified; input is not the reference-only /invocations schema; excluded from azure.yaml",
+  "enabled": false,
+  "triggers": {
+    "default": {
+      "type": "schedule",
+      "cron_expression": "0 9 * * *",
+      "time_zone": "America/New_York"
+    }
+  },
+  "action": {
+    "type": "invoke_agent_invocations_api",
+    "agent_name": "__VERIFIED_HIRED_TARGET_REQUIRED__",
+    "input": {
+      "schema_version": "1",
+      "operation": "reconcile_pending",
+      "limit": 10,
+      "max_pages": 3
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "displayName": "filewize-v2-local-api",
+  "signInAudience": "AzureADMyOrg",
+  "tags": ["filewize-v2", "synthetic-only"],
+  "notes": "Local authoritative synthetic case API. No credentials or Microsoft Graph permissions.",
+  "api": {
+    "requestedAccessTokenVersion": 2,
+    "oauth2PermissionScopes": [{
+      "id": "e4cefc9e-80a1-440c-9c5e-e02932114e28",
+      "value": "Cases.Access",
+      "type": "Admin",
+      "isEnabled": true,
+      "adminConsentDisplayName": "Access assigned synthetic Filewize cases",
+      "adminConsentDescription": "Access synthetic cases subject to assigned API roles and case ownership."
+    }]
+  },
+  "appRoles": [
+    {
+      "id": "1823769b-a4d0-4a84-89d6-2d462f65c815",
+      "value": "Taxpayer",
+      "displayName": "Synthetic taxpayer",
+      "description": "Submit and view only the assigned user's fabricated cases.",
+      "allowedMemberTypes": ["User"],
+      "isEnabled": true
+    },
+    {
+      "id": "41d23b2c-a57c-46c9-b0db-5c52f952db64",
+      "value": "Examiner",
+      "displayName": "Assigned synthetic examiner",
+      "description": "Review only cases assigned to this examiner.",
+      "allowedMemberTypes": ["User"],
+      "isEnabled": true
+    }
+  ],
+  "requiredResourceAccess": [],
+  "passwordCredentials": [],
+  "keyCredentials": []
+}

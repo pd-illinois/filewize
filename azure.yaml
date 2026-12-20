@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: filewize
+metadata:
+  template: filewize
+
+infra:
+  provider: bicep
+  path: infra
+  module: main
+
+# There are no azd "services": the container images must be digest-pinned in the deployed
+# registry, so the predeploy hook builds them with `az acr build` and re-runs provisioning.
+hooks:
+  preprovision:
+    windows:
+      shell: pwsh
+      run: ./scripts/deploy/entra-apps.ps1
+      interactive: true
+    posix:
+      shell: pwsh
+      run: ./scripts/deploy/entra-apps.ps1
+      interactive: true
+  predeploy:
+    windows:
+      shell: pwsh
+      run: ./scripts/deploy/build-images.ps1
+      interactive: true
+    posix:
+      shell: pwsh
+      run: ./scripts/deploy/build-images.ps1
+      interactive: true
+  postdeploy:
+    windows:
+      shell: pwsh
+      run: |
+        ./scripts/deploy/set-redirect-uris.ps1
+        ./scripts/deploy/run-db-jobs.ps1
+        ./scripts/deploy/publish-workflow.ps1
+      interactive: true
+    posix:
+      shell: pwsh
+      run: |
+        ./scripts/deploy/set-redirect-uris.ps1
+        ./scripts/deploy/run-db-jobs.ps1
+        ./scripts/deploy/publish-workflow.ps1
+      interactive: true

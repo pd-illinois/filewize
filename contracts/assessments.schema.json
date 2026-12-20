@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "InputVersions": {
+      "additionalProperties": false,
+      "properties": {
+        "filing": {
+          "minimum": 1,
+          "title": "Filing",
+          "type": "integer"
+        },
+        "evidence": {
+          "minimum": 1,
+          "title": "Evidence",
+          "type": "integer"
+        },
+        "proofing_requirement": {
+          "minimum": 1,
+          "title": "Proofing Requirement",
+          "type": "integer"
+        },
+        "policy": {
+          "pattern": "^[a-zA-Z0-9._-]{1,80}$",
+          "title": "Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filing",
+        "evidence",
+        "proofing_requirement",
+        "policy"
+      ],
+      "title": "InputVersions",
+      "type": "object"
+    },
+    "RiskAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assessment_id": {
+          "format": "uuid",
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "source": {
+          "enum": [
+            "simulation",
+            "rules_baseline",
+            "ml_model"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "model_version": {
+          "pattern": "^[a-zA-Z0-9._-]{1,80}$",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "feature_schema_version": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9._-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Schema Version"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "source_references": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Source References",
+          "type": "array"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "case_id",
+        "inputs",
+        "source",
+        "model_version",
+        "score",
+        "reason_codes",
+        "source_references"
+      ],
+      "title": "RiskAssessment",
+      "type": "object"
+    },
+    "VerificationAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assessment_id": {
+          "format": "uuid",
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "risk_assessment_id": {
+          "format": "uuid",
+          "title": "Risk Assessment Id",
+          "type": "string"
+        },
+        "evidence_references": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Evidence References",
+          "type": "array"
+        },
+        "document_completeness": {
+          "enum": [
+            "complete",
+            "missing",
+            "conflicting",
+            "unavailable"
+          ],
+          "title": "Document Completeness",
+          "type": "string"
+        },
+        "proofing_outcome": {
+          "enum": [
+            "not_started",
+            "passed",
+            "failed",
+            "nonresponse",
+            "unavailable"
+          ],
+          "title": "Proofing Outcome",
+          "type": "string"
+        },
+        "proofing_source": {
+          "enum": [
+            "none",
+            "provider_simulation",
+            "approved_provider"
+          ],
+          "title": "Proofing Source",
+          "type": "string"
+        },
+        "return_challenge_outcome": {
+          "default": "not_started",
+          "enum": [
+            "not_started",
+            "passed",
+            "failed",
+            "expired",
+            "unavailable"
+          ],
+          "title": "Return Challenge Outcome",
+          "type": "string"
+        },
+        "method_version": {
+          "pattern": "^[a-zA-Z0-9._-]{1,80}$",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "case_id",
+        "inputs",
+        "risk_assessment_id",
+        "evidence_references",
+        "document_completeness",
+        "proofing_outcome",
+        "proofing_source",
+        "method_version"
+      ],
+      "title": "VerificationAssessment",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/RiskAssessment"
+    },
+    {
+      "$ref": "#/$defs/VerificationAssessment"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "foundryLocation": { "value": "${FILEWIZE_FOUNDRY_LOCATION=}" },
+    "tenantId": { "value": "${AZURE_TENANT_ID}" },
+    "principalId": { "value": "${AZURE_PRINCIPAL_ID}" },
+    "principalType": { "value": "${AZURE_PRINCIPAL_TYPE=User}" },
+    "prefix": { "value": "${FILEWIZE_PREFIX=fwv2}" },
+    "taxpayerApiClientId": { "value": "${FILEWIZE_TAXPAYER_API_CLIENT_ID=}" },
+    "workforceApiClientId": { "value": "${FILEWIZE_WORKFORCE_API_CLIENT_ID=}" },
+    "workforceSpaClientId": { "value": "${FILEWIZE_WORKFORCE_SPA_CLIENT_ID=}" },
+    "supervisorProjectId": { "value": "${FILEWIZE_SUPERVISOR_PROJECT_ID=}" },
+    "portalImage": { "value": "${FILEWIZE_PORTAL_IMAGE=}" },
+    "backendImage": { "value": "${FILEWIZE_BACKEND_IMAGE=}" },
+    "examinerImage": { "value": "${FILEWIZE_EXAMINER_IMAGE=}" },
+    "modelName": { "value": "${FILEWIZE_MODEL_NAME=gpt-4.1}" },
+    "modelVersion": { "value": "${FILEWIZE_MODEL_VERSION=2025-04-14}" },
+    "modelSkuName": { "value": "${FILEWIZE_MODEL_SKU=GlobalStandard}" },
+    "modelCapacity": { "value": "${FILEWIZE_MODEL_CAPACITY=10}" },
+    "agentWorkloadsJson": { "value": "${FILEWIZE_AGENT_WORKLOADS_JSON=}" },
+    "operationsOwnerObjectId": { "value": "${FILEWIZE_OPERATIONS_OWNER_OBJECT_ID=}" },
+    "postgresClientIpAddressesJson": { "value": "${FILEWIZE_POSTGRES_CLIENT_IPS_JSON=}" },
+    "enablePolicyExemptions": { "value": "${FILEWIZE_ENABLE_POLICY_EXEMPTIONS=false}" },
+    "policyAssignmentId": { "value": "${FILEWIZE_POLICY_ASSIGNMENT_ID=}" },
+    "deployMachineLearning": { "value": "${FILEWIZE_DEPLOY_ML=false}" }
+  }
+}

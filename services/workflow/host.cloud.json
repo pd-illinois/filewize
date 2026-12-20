@@ -1,0 +1,36 @@
+{
+  "version": "2.0",
+  "functionTimeout": "00:05:00",
+  "logging": {
+    "logLevel": {
+      "default": "Warning",
+      "Function": "Warning",
+      "Host.Results": "Information",
+      "Function.command_received.User": "Information",
+      "Host.Triggers.ServiceBus": "Warning",
+      "DurableTask.Core": "Warning"
+    },
+    "applicationInsights": {
+      "enableDependencyTracking": false,
+      "samplingSettings": { "isEnabled": true }
+    }
+  },
+  "extensions": {
+    "durableTask": {
+      "hubName": "CloudTaxpayer",
+      "storageProvider": { "connectionName": "AzureWebJobsStorage" },
+      "tracing": { "traceInputsAndOutputs": false },
+      "maxConcurrentActivityFunctions": 4,
+      "maxConcurrentOrchestratorFunctions": 2
+    },
+    "serviceBus": {
+      "prefetchCount": 0,
+      "maxConcurrentCalls": 2,
+      "maxAutoLockRenewalDuration": "00:05:00"
+    }
+  },
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.*, 5.0.0)"
+  }
+}

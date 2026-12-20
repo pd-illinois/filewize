@@ -1,0 +1,17 @@
+{
+  "displayName": "filewize-v2-workforce-spa",
+  "signInAudience": "AzureADMyOrg",
+  "tags": ["filewize-v2", "synthetic-only"],
+  "notes": "Synthetic examiner SPA. Redirect deliberately absent until the actual Azure host is verified.",
+  "spa": { "redirectUris": [] },
+  "web": {
+    "implicitGrantSettings": {
+      "enableAccessTokenIssuance": false,
+      "enableIdTokenIssuance": false
+    }
+  },
+  "isFallbackPublicClient": false,
+  "requiredResourceAccess": [],
+  "passwordCredentials": [],
+  "keyCredentials": []
+}

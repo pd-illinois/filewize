@@ -1,0 +1,91 @@
+{
+  "schema_version": "1",
+  "provenance": "Authored fabricated scenarios. All truth labels, signals, and provider responses are assumptions for testing, not observed taxpayer facts or validated fraud labels. No external dataset was imported.",
+  "scope": "Local filing persistence is executable now. Eventual outcomes describe future Azure policy/workflow acceptance, not implemented or completed integrations. Provider simulation never establishes real identity assurance.",
+  "scenarios": [
+    {
+      "id": "clean_eligible",
+      "filing": {"synthetic_reference": "SYN-CLEAN-001", "tax_year": 2025, "requested_refund_cents": 120000},
+      "signals": {"new_device": false, "history_consistent": true, "documents": "complete", "simulated_proofing": "passed"},
+      "authored_truth": "legitimate",
+      "eventual_expected": "Evaluate eligible hold release only under an approved deterministic policy; never issue a refund payment."
+    },
+    {
+      "id": "high_risk",
+      "filing": {"synthetic_reference": "SYN-RISK-002", "tax_year": 2025, "requested_refund_cents": 940000},
+      "signals": {"new_device": true, "history_consistent": false, "documents": "complete", "simulated_proofing": "passed"},
+      "authored_truth": "fabricated_identity_theft",
+      "eventual_expected": "Route to assigned examiner with evidence; model score is not an adjudication."
+    },
+    {
+      "id": "missing_document",
+      "filing": {"synthetic_reference": "SYN-GAP-003", "tax_year": 2025, "requested_refund_cents": 95000},
+      "signals": {"new_device": false, "history_consistent": true, "documents": "missing_w2", "simulated_proofing": "not_started"},
+      "authored_truth": "legitimate",
+      "eventual_expected": "Await an owned document task; a W-2 alone must never satisfy identity proofing."
+    },
+    {
+      "id": "identity_mismatch",
+      "filing": {"synthetic_reference": "SYN-MISMATCH-004", "tax_year": 2025, "requested_refund_cents": 210000},
+      "signals": {"new_device": true, "history_consistent": true, "documents": "complete", "simulated_proofing": "failed"},
+      "authored_truth": "legitimate_with_provider_error",
+      "eventual_expected": "Human review or approved alternative proofing; failed proofing is not a fraud conclusion."
+    },
+    {
+      "id": "conflicting_evidence",
+      "filing": {"synthetic_reference": "SYN-CONFLICT-005", "tax_year": 2025, "requested_refund_cents": 320000},
+      "signals": {"new_device": false, "history_consistent": true, "documents": "conflicting_amounts", "simulated_proofing": "passed"},
+      "authored_truth": "legitimate_with_filing_error",
+      "eventual_expected": "Examiner package identifies contradiction and counterevidence; do not mark incomplete package ready."
+    },
+    {
+      "id": "taxpayer_nonresponse",
+      "filing": {"synthetic_reference": "SYN-WAIT-006", "tax_year": 2025, "requested_refund_cents": 81000},
+      "signals": {"new_device": true, "history_consistent": true, "documents": "complete", "simulated_proofing": "nonresponse"},
+      "authored_truth": "legitimate",
+      "eventual_expected": "Keep owner, deadline and assisted follow-up; no automatic fraud label."
+    },
+    {
+      "id": "appeal_correction",
+      "filing": {"synthetic_reference": "SYN-APPEAL-007", "tax_year": 2025, "requested_refund_cents": 160000},
+      "signals": {"documents": "corrected_after_review", "simulated_proofing": "passed", "evidence_version": 2},
+      "authored_truth": "legitimate_with_correction",
+      "eventual_expected": "Invalidate affected assessments and unexecuted authorizations; preserve prior history."
+    },
+    {
+      "id": "duplicate_delivery",
+      "filing": {"synthetic_reference": "SYN-REPLAY-008", "tax_year": 2025, "requested_refund_cents": 120000},
+      "signals": {"redeliveries": 3, "payload_changed": false},
+      "authored_truth": "transport_replay",
+      "eventual_expected": "One committed result and one operation identifier; acknowledge exact replays without another effect."
+    },
+    {
+      "id": "stale_result",
+      "filing": {"synthetic_reference": "SYN-STALE-009", "tax_year": 2025, "requested_refund_cents": 190000},
+      "signals": {"current_evidence_version": 2, "result_evidence_version": 1},
+      "authored_truth": "outdated_assessment",
+      "eventual_expected": "Reject outdated input snapshot; no policy eligibility from stale evidence."
+    },
+    {
+      "id": "provider_outage",
+      "filing": {"synthetic_reference": "SYN-OUTAGE-010", "tax_year": 2025, "requested_refund_cents": 75000},
+      "signals": {"documents": "unavailable", "simulated_proofing": "unavailable"},
+      "authored_truth": "dependency_outage",
+      "eventual_expected": "Explicit pending/recovery or assigned review; never default to successful proofing or low risk."
+    },
+    {
+      "id": "agent_budget_exhausted",
+      "filing": {"synthetic_reference": "SYN-BUDGET-011", "tax_year": 2025, "requested_refund_cents": 42000},
+      "signals": {"remaining_tool_calls": 0, "package": "incomplete"},
+      "authored_truth": "bounded_task_exhaustion",
+      "eventual_expected": "Stop autonomous work and produce independently attributed incomplete examiner handoff."
+    },
+    {
+      "id": "local_backend_downtime",
+      "filing": {"synthetic_reference": "SYN-RECOVER-012", "tax_year": 2025, "requested_refund_cents": 180000},
+      "signals": {"result_delivery": "uncertain", "local_backend": "restarting"},
+      "authored_truth": "temporary_backend_outage",
+      "eventual_expected": "Retain broker work, reconcile by identifiers on reconnect, and never infer completion from an unacknowledged message."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+schema_version: tax-fraud-features-v1
+target: fraud_label
+target_is_feature: false
+group_metadata_is_feature: false
+point_in_time:
+  current_filing_event_is_included_in_history: false
+  prior_events_require: occurred_at < filing_timestamp and available_at <= filing_timestamp
+  device_reuse_lookback_days: 30
+  prior_filing_velocity_window_hours: 24
+  timestamp_timezone: required
+categories:
+  filing_channel: [online, preparer, paper, unknown]
+  device_type: [desktop, mobile, tablet, unknown]
+features:
+  - {name: tax_year, type: int16, meaning: Tax year, minimum: 1900, maximum: 2100, missing: required}
+  - {name: reported_income, type: float64, meaning: Reported synthetic income in dollars, minimum: 0, minimum_exclusive: true, missing: required finite}
+  - {name: refund_requested, type: float64, meaning: Requested refund in dollars, minimum: 0, missing: required finite}
+  - {name: refund_to_income_ratio, type: float64, meaning: Refund divided by reported income, minimum: 0, missing: derived}
+  - {name: refund_change_percentage, type: float64, meaning: Percent change from latest eligible prior refund, missing: zero sentinel; use has_prior_refund}
+  - {name: has_prior_refund, type: bool, meaning: Non-zero eligible prior refund exists, missing: always present}
+  - {name: refund_destination_changed, type: bool, meaning: Current refund destination changed, missing: required Boolean}
+  - {name: prior_filings_24h, type: int32, meaning: Prior same-taxpayer filings in trailing 24 hours, minimum: 0, missing: derived zero}
+  - {name: days_since_previous_filing, type: float64, meaning: Days since latest eligible same-taxpayer filing, minimum: 0, missing: zero sentinel; use has_prior_filing}
+  - {name: has_prior_filing, type: bool, meaning: Eligible prior filing exists, missing: always present}
+  - {name: historical_filing_count, type: int32, meaning: Count of eligible prior same-taxpayer filing events, minimum: 0, missing: derived zero}
+  - {name: device_first_seen_days, type: float64, meaning: Device age in days, minimum: 0, maximum: 36500, missing: required finite}
+  - {name: is_new_device, type: bool, meaning: Device age is at most 30 days, missing: derived}
+  - {name: device_reputation_score, type: float64, meaning: Device reputation score, minimum: 0, maximum: 100, missing: zero sentinel; use device_reputation_score_missing}
+  - {name: device_reputation_score_missing, type: bool, meaning: Device reputation score was absent, missing: always present}
+  - {name: prior_device_other_taxpayer_count_30d, type: int32, meaning: Distinct other taxpayers on device in prior 30 days, minimum: 0, missing: derived zero}
+  - {name: device_used_by_multiple_taxpayer_profiles, type: bool, meaning: Another taxpayer used device in prior 30 days, missing: derived}
+  - {name: telemetry_complete, type: bool, meaning: Caller attests supplied history is complete, missing: explicit required Boolean}
+  - {name: identity_mismatch_flag, type: bool, meaning: Identity mismatch signal, missing: required Boolean}
+  - {name: historical_filing_match, type: bool, meaning: Current identity matches prior filing information, missing: required Boolean}
+  - {name: identity_information_changed, type: bool, meaning: Identity information changed, missing: required Boolean}
+  - {name: prior_identity_verification_failure, type: bool, meaning: Prior identity verification failed, missing: required Boolean}
+  - {name: prior_fraud_confirmed, type: bool, meaning: Prior fraud confirmed before this filing, missing: required Boolean}
+  - {name: prior_year_filing_consistency, type: float64, meaning: Prior-year filing consistency, minimum: 0, maximum: 1, missing: zero sentinel; use prior_year_filing_consistency_missing}
+  - {name: prior_year_filing_consistency_missing, type: bool, meaning: Prior-year consistency score was absent, missing: always present}
+  - {name: filing_channel__online, type: uint8, meaning: Filing channel is online, minimum: 0, maximum: 1, missing: missing maps to unknown}
+  - {name: filing_channel__preparer, type: uint8, meaning: Filing channel is preparer, minimum: 0, maximum: 1, missing: missing maps to unknown}
+  - {name: filing_channel__paper, type: uint8, meaning: Filing channel is paper, minimum: 0, maximum: 1, missing: missing maps to unknown}
+  - {name: filing_channel__unknown, type: uint8, meaning: Filing channel is unknown, minimum: 0, maximum: 1, missing: explicit category}
+  - {name: device_type__desktop, type: uint8, meaning: Device type is desktop, minimum: 0, maximum: 1, missing: missing maps to unknown}
+  - {name: device_type__mobile, type: uint8, meaning: Device type is mobile, minimum: 0, maximum: 1, missing: missing maps to unknown}
+  - {name: device_type__tablet, type: uint8, meaning: Device type is tablet, minimum: 0, maximum: 1, missing: missing maps to unknown}
+  - {name: device_type__unknown, type: uint8, meaning: Device type is unknown, minimum: 0, maximum: 1, missing: explicit category}

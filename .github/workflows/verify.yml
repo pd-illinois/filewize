@@ -1,0 +1,98 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    name: Backend, portal and agents
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Restore Python environment
+        run: |
+          python -m venv .venv
+          python -m pip --python .venv\Scripts\python.exe install -r requirements.lock
+          python -m pip --python .venv\Scripts\python.exe install --no-deps -e .
+          python -m pip wheel --no-deps --wheel-dir .local\agent-wheels .\agents
+          python -m pip --python .venv\Scripts\python.exe install --find-links .local\agent-wheels -e ".[agent-bindings]"
+      - run: npm ci
+      - run: .venv\Scripts\ruff.exe check backend
+      - run: .venv\Scripts\ruff.exe format --check backend
+      - run: npm run test:postgres
+      - name: Agent unit tests
+        working-directory: agents
+        run: |
+          ..\.venv\Scripts\python.exe -m pip install "pytest>=9,<10" "pytest-asyncio>=1,<2"
+          ..\.venv\Scripts\python.exe -m pytest -q
+      - name: Generate contract artifacts
+        run: |
+          .venv\Scripts\filewize.exe schema
+          npx --no-install openapi-typescript contracts/openapi.json -o apps/portal/src/api.generated.ts
+          git --no-pager diff --exit-code -- contracts apps/portal/src/api.generated.ts
+      - run: npm run build
+      - run: npm test
+      - name: Check Functions package
+        run: |
+          .venv\Scripts\python.exe tools\package-workflow.py
+          .venv\Scripts\python.exe -c "from filewize.cloud.functions import app; assert len(app.get_functions()) == 4"
+
+  bicep:
+    name: Bicep build and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every Bicep file (no deployment)
+        shell: bash
+        run: |
+          az bicep install
+          fail=0
+          while IFS= read -r file; do
+            echo "::group::$file"
+            az bicep build --file "$file" --stdout > /dev/null || fail=1
+            echo "::endgroup::"
+          done < <(find infra -name '*.bicep' | sort)
+          exit $fail
+      - name: Validate azd parameter file is JSON
+        run: python3 -c "import json; json.load(open('infra/main.parameters.json'))"
+      - name: Parse deployment scripts
+        shell: pwsh
+        run: |
+          $errors = 0
+          foreach ($f in Get-ChildItem scripts/deploy/*.ps1) {
+            $e = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$e) | Out-Null
+            if ($e) { $e | ForEach-Object { Write-Error "$($f.Name): $_" }; $errors++ }
+          }
+          if ($errors) { exit 1 }
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --verbose

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "0.2.0",
+  "id": "{{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Filewize",
+    "websiteUrl": "https://{{EXAMINER_FQDN}}/",
+    "privacyUrl": "https://{{EXAMINER_FQDN}}/teams/privacy.html",
+    "termsOfUseUrl": "https://{{EXAMINER_FQDN}}/teams/terms.html"
+  },
+  "name": {
+    "short": "Filewize examiner",
+    "full": "Filewize examiner workbench"
+  },
+  "description": {
+    "short": "Review assigned sample tax claims securely in Teams.",
+    "full": "Azure-backed examiner workbench for fabricated tax-defense cases. Only an authenticated examiner's assigned queue is visible. Decisions require authoritative local-ledger acknowledgment. No real taxpayer data, proofing or refund payments. Tenant MFA and app-access policies remain in force."
+  },
+  "icons": { "outline": "outline.png", "color": "color.png" },
+  "accentColor": "#0078D4",
+  "staticTabs": [
+    {
+      "entityId": "filewize-examiner",
+      "name": "Workbench",
+      "contentUrl": "https://{{EXAMINER_FQDN}}/",
+      "websiteUrl": "https://{{EXAMINER_FQDN}}/",
+      "scopes": ["personal"]
+    }
+  ],
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://{{EXAMINER_FQDN}}/teams/config.html",
+      "canUpdateConfiguration": true,
+      "scopes": ["team"],
+      "context": ["channelTab"]
+    }
+  ],
+  "validDomains": [
+    "{{EXAMINER_FQDN}}"
+  ],
+  "webApplicationInfo": {
+    "id": "{{TEAMS_APP_ID}}",
+    "resource": "api://{{API_APP_ID}}"
+  }
+}

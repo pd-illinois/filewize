@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Downloaded third-party reference text; rebuilt from data/pa-reference/manifest.json
+data/pa-reference/corpus/

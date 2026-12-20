@@ -1,0 +1,1186 @@
+{
+  "$defs": {
+    "AgentReport": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "agent.reported.v1",
+          "default": "agent.reported.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "assigned-examiner",
+          "default": "assigned-examiner",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "agent_role": {
+          "$ref": "#/$defs/AgentRole"
+        },
+        "examiner_id": {
+          "format": "uuid",
+          "title": "Examiner Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "completed",
+            "incomplete",
+            "exception"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "assessment_recorded",
+            "missing_evidence",
+            "provider_unavailable",
+            "budget_exhausted",
+            "inquiry_escalated",
+            "package_incomplete"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "result_reference": {
+          "format": "uuid",
+          "title": "Result Reference",
+          "type": "string"
+        },
+        "evidence_references": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Evidence References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "inputs",
+        "agent_role",
+        "examiner_id",
+        "status",
+        "reason",
+        "result_reference"
+      ],
+      "title": "AgentReport",
+      "type": "object"
+    },
+    "AgentRole": {
+      "enum": [
+        "FraudScoring",
+        "Verification",
+        "ExaminerAssistant",
+        "TaxpayerHelp"
+      ],
+      "title": "AgentRole",
+      "type": "string"
+    },
+    "AuthorizationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "execution.authorization-requested.v1",
+          "default": "execution.authorization-requested.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "local-case-backend",
+          "default": "local-case-backend",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "expected_record_version": {
+          "title": "Expected Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "policy_decision_id": {
+          "format": "uuid",
+          "title": "Policy Decision Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "human_decision_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Decision Id"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "expected_record_version",
+        "inputs",
+        "policy_decision_id",
+        "operation_id"
+      ],
+      "title": "AuthorizationRequest",
+      "type": "object"
+    },
+    "CaseCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "case.submitted.v1",
+          "default": "case.submitted.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "record_version": {
+          "minimum": 1,
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "examiner_id": {
+          "format": "uuid",
+          "title": "Examiner Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "record_version",
+        "inputs",
+        "examiner_id"
+      ],
+      "title": "CaseCommand",
+      "type": "object"
+    },
+    "CaseState": {
+      "enum": [
+        "Submitted",
+        "Assessing",
+        "AwaitingTaxpayer",
+        "NeedsExaminerReview",
+        "DecisionRecorded",
+        "ExecutionPending",
+        "HoldReleased",
+        "Held"
+      ],
+      "title": "CaseState",
+      "type": "string"
+    },
+    "ClaimNotificationEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "examiner.claim-submitted.v1",
+          "default": "examiner.claim-submitted.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "event_id": {
+          "format": "uuid",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "examiner_id": {
+          "format": "uuid",
+          "title": "Examiner Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "case_id",
+        "examiner_id",
+        "created_at",
+        "sha256"
+      ],
+      "title": "ClaimNotificationEvent",
+      "type": "object"
+    },
+    "ExecutionAuthorized": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "execution.authorized.v1",
+          "default": "execution.authorized.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "policy_decision_id": {
+          "format": "uuid",
+          "title": "Policy Decision Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "release_hold_simulated",
+          "default": "release_hold_simulated",
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "request_id",
+        "operation_id",
+        "record_version",
+        "inputs",
+        "policy_decision_id"
+      ],
+      "title": "ExecutionAuthorized",
+      "type": "object"
+    },
+    "ExecutionReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "execution.receipted.v1",
+          "default": "execution.receipted.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "local-case-backend",
+          "default": "local-case-backend",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "receipt_id": {
+          "format": "uuid",
+          "title": "Receipt Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "operation_id",
+        "receipt_id"
+      ],
+      "title": "ExecutionReceipt",
+      "type": "object"
+    },
+    "HumanDecisionRecorded": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "examiner.decision-recorded.v1",
+          "default": "examiner.decision-recorded.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "release_hold_simulated",
+            "retain_hold"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "outcome": {
+          "enum": [
+            "recorded",
+            "rejected"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "request_id",
+        "action",
+        "record_version",
+        "outcome",
+        "reason"
+      ],
+      "title": "HumanDecisionRecorded",
+      "type": "object"
+    },
+    "HumanDecisionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "examiner.decision-requested.v1",
+          "default": "examiner.decision-requested.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "local-case-backend",
+          "default": "local-case-backend",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "expected_record_version": {
+          "title": "Expected Record Version",
+          "type": "integer"
+        },
+        "action": {
+          "enum": [
+            "release_hold_simulated",
+            "retain_hold"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "rationale": {
+          "enum": [
+            "reviewed_synthetic_evidence",
+            "additional_review_required"
+          ],
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "actor_id",
+        "expected_record_version",
+        "action",
+        "rationale"
+      ],
+      "title": "HumanDecisionRequest",
+      "type": "object"
+    },
+    "InputVersions": {
+      "additionalProperties": false,
+      "properties": {
+        "filing": {
+          "minimum": 1,
+          "title": "Filing",
+          "type": "integer"
+        },
+        "evidence": {
+          "minimum": 1,
+          "title": "Evidence",
+          "type": "integer"
+        },
+        "proofing_requirement": {
+          "minimum": 1,
+          "title": "Proofing Requirement",
+          "type": "integer"
+        },
+        "policy": {
+          "pattern": "^[a-zA-Z0-9._-]{1,80}$",
+          "title": "Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "filing",
+        "evidence",
+        "proofing_requirement",
+        "policy"
+      ],
+      "title": "InputVersions",
+      "type": "object"
+    },
+    "ProgressResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "case.progressed.v1",
+          "default": "case.progressed.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "local-case-backend",
+          "default": "local-case-backend",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "expected_record_version": {
+          "minimum": 1,
+          "title": "Expected Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        },
+        "state": {
+          "$ref": "#/$defs/CaseState"
+        },
+        "reason": {
+          "enum": [
+            "assessment_started",
+            "documents_required",
+            "proofing_required",
+            "assessment_exception",
+            "provider_unavailable",
+            "human_review_required"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "expected_record_version",
+        "inputs",
+        "state",
+        "reason"
+      ],
+      "title": "ProgressResult",
+      "type": "object"
+    },
+    "ReconcileRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "execution.reconcile-requested.v1",
+          "default": "execution.reconcile-requested.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "format": "uuid",
+          "title": "Operation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "operation_id"
+      ],
+      "title": "ReconcileRequest",
+      "type": "object"
+    },
+    "ResultAcknowledgment": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "case.result-acknowledged.v1",
+          "default": "case.result-acknowledged.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "result_id": {
+          "format": "uuid",
+          "title": "Result Id",
+          "type": "string"
+        },
+        "record_version": {
+          "minimum": 1,
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "outcome": {
+          "const": "recorded",
+          "default": "recorded",
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "result_id",
+        "record_version"
+      ],
+      "title": "ResultAcknowledgment",
+      "type": "object"
+    },
+    "SnapshotReady": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "case.snapshot-ready.v1",
+          "default": "case.snapshot-ready.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "azure-case-workflow",
+          "default": "azure-case-workflow",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "format": "uuid",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "request_id",
+        "snapshot_id",
+        "sha256",
+        "record_version"
+      ],
+      "title": "SnapshotReady",
+      "type": "object"
+    },
+    "SnapshotRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "message_id": {
+          "format": "uuid",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "format": "uuid",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "case.snapshot-requested.v1",
+          "default": "case.snapshot-requested.v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "audience": {
+          "const": "local-case-backend",
+          "default": "local-case-backend",
+          "title": "Audience",
+          "type": "string"
+        },
+        "command_id": {
+          "format": "uuid",
+          "title": "Command Id",
+          "type": "string"
+        },
+        "expected_record_version": {
+          "minimum": 1,
+          "title": "Expected Record Version",
+          "type": "integer"
+        },
+        "inputs": {
+          "$ref": "#/$defs/InputVersions"
+        }
+      },
+      "required": [
+        "message_id",
+        "case_id",
+        "correlation_id",
+        "created_at",
+        "expires_at",
+        "command_id",
+        "expected_record_version",
+        "inputs"
+      ],
+      "title": "SnapshotRequest",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/CaseCommand"
+    },
+    {
+      "$ref": "#/$defs/ProgressResult"
+    },
+    {
+      "$ref": "#/$defs/AgentReport"
+    },
+    {
+      "$ref": "#/$defs/ResultAcknowledgment"
+    },
+    {
+      "$ref": "#/$defs/SnapshotRequest"
+    },
+    {
+      "$ref": "#/$defs/SnapshotReady"
+    },
+    {
+      "$ref": "#/$defs/AuthorizationRequest"
+    },
+    {
+      "$ref": "#/$defs/ExecutionAuthorized"
+    },
+    {
+      "$ref": "#/$defs/ExecutionReceipt"
+    },
+    {
+      "$ref": "#/$defs/ReconcileRequest"
+    },
+    {
+      "$ref": "#/$defs/HumanDecisionRequest"
+    },
+    {
+      "$ref": "#/$defs/HumanDecisionRecorded"
+    },
+    {
+      "$ref": "#/$defs/ClaimNotificationEvent"
+    }
+  ]
+}

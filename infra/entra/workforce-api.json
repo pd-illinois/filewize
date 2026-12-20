@@ -1,0 +1,28 @@
+{
+  "displayName": "filewize-v2-workforce-api",
+  "signInAudience": "AzureADMyOrg",
+  "tags": ["filewize-v2", "synthetic-only"],
+  "notes": "Derived synthetic examiner queue API. No credentials or Microsoft Graph permissions.",
+  "api": {
+    "requestedAccessTokenVersion": 2,
+    "oauth2PermissionScopes": [{
+      "id": "b0e4a046-765f-4e9f-a8de-13a375e24963",
+      "value": "Cases.Access",
+      "type": "Admin",
+      "isEnabled": true,
+      "adminConsentDisplayName": "Access assigned synthetic examiner queue",
+      "adminConsentDescription": "Review assigned synthetic cases and submit policy-revalidated decisions."
+    }]
+  },
+  "appRoles": [{
+    "id": "2995911d-f981-44a7-8df1-ad3c6cbe3643",
+    "value": "Examiner",
+    "displayName": "Assigned synthetic examiner",
+    "description": "Review only assigned synthetic queue projections and request controlled decisions.",
+    "allowedMemberTypes": ["User"],
+    "isEnabled": true
+  }],
+  "requiredResourceAccess": [],
+  "passwordCredentials": [],
+  "keyCredentials": []
+}

@@ -1,0 +1,17 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: fw-doc-tamper-synthetic
+model: azureml:idnet-pa-document-tampering-cnn:1
+code_configuration:
+  code: ../../../src
+  scoring_script: verification/document_tampering/inference/score.py
+environment:
+  name: idnet-tamper-inference-cpu-v2
+  image: mcr.microsoft.com/azureml/minimal-ubuntu22.04-py39-cpu-inference:20250620.v1
+  conda_file: inference-conda.yml
+instance_type: Standard_DS3_v2
+instance_count: 1
+app_insights_enabled: false
+request_settings:
+  request_timeout_ms: 15000
+  max_concurrent_requests_per_instance: 2

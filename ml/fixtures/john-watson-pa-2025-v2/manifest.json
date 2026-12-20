@@ -1,0 +1,930 @@
+{
+  "assumptions": [
+    "Single full-year PA resident,60000 USD wholly taxable PA wages, no other income",
+    "No PA deductions, business expenses, SP/other credits or estimated payments",
+    "No use tax, penalties/interest, carryforward election or donations",
+    "Payroll over-withholding2400 includes558 excess not reimbursed during tax year",
+    "Excess-withholding explanation on W2 is authored context, not employer attestation",
+    "User-designated fictional test SSN111111111 and mailing address 221B BAKER STREET, LONDON, PA18042; neither verified nor asserted impossible",
+    "Employer EIN00-0000000, state IDTEST-PA-000 and employer ZIP/school code00000 remain test placeholders; employer address unchanged"
+  ],
+  "audience": "DEVELOPER ONLY: do not upload this manifest/expected values to agents",
+  "completion_verification": {
+    "revision": "User-directed fictional fixture SSN/address revision and removal of intrusive generated warning banners",
+    "taxpayer_values": "111-11-1111 on W2;111111111 on both PA40 pages;221B BAKER STREET,LONDON,PA18042 on the mailing-address fields of both documents",
+    "markings": "Exactly one small neutral SAMPLE em-dash NOT FOR FILING footer on each page; original form instructions preserved",
+    "visual_review": "All three full-page renders and all three footer strips inspected; fields legible, no large red banners/borders, no overlaps, source page layouts retained",
+    "independent_parser": "pypdf6.14.2 strict parsing verifies all three letter-size pages, readable new values, missing old taxpayer SSN/street, PDF hashes, no encryption/attachments/AcroForm/annotations/OpenAction",
+    "cross_form_values": "60000 taxable wages;3.07% PA tax1842; withholding2400; overpayment/refund558 USD; employer data unchanged",
+    "focused_pdf_tests": "12 passed:8 current PA fixture checks and4 earlier upload-pack checks",
+    "style_checks": "Ruff check and formatting check pass for the revised PA generator and tests",
+    "originals_and_prior_pack": "Exact source attachment SHA256s, earlier three PDFs including specimen ID, earlier manifest and shared layout helper verified unchanged",
+    "year_provenance": "Supplied2026 W2 layout adapted to2025 under prior explicit authorization; source hashes/year retained here rather than in a page warning",
+    "execution_boundary": "Only local PDF generation/render/extraction; no portal upload, OCR provider, agent execution, new acquisition/cloud job/training, commit or push",
+    "display": "Two existing repo PDF paths revised in place; no Library attachment copies created"
+  },
+  "case": {
+    "city": "LONDON",
+    "employer": "FICTIONAL EXAMPLE WORKS (TEST)",
+    "employer_city": "DEMO TOWN",
+    "employer_id": "00-0000000",
+    "employer_street": "200 SYNTHETIC TEST RD",
+    "employer_zip": "00000",
+    "federal_withholding_cents": 720000,
+    "first_name": "JOHN",
+    "last_name": "WATSON",
+    "medicare_tax_cents": 87000,
+    "reference": "FW-PA-JW-2025-V2",
+    "social_security_tax_cents": 372000,
+    "state": "PA",
+    "state_refund_cents": 55800,
+    "state_tax_cents": 184200,
+    "state_withholding_cents": 240000,
+    "street": "221B BAKER STREET",
+    "tax_year": "2025",
+    "taxpayer_id_digits": "111111111",
+    "version": "john-watson-pa-2025-v2",
+    "wages_cents": 6000000,
+    "zip": "18042"
+  },
+  "files": [
+    {
+      "bytes": 144637,
+      "developer_expected_regions": {
+        "10.  Other Deductions": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.16400146484375,
+            651.1080322265625,
+            555.3909912109375,
+            668.8989868164062
+          ]
+        },
+        "11. Adjusted PA Taxable Income": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.7699890136719,
+            671.6309814453125,
+            555.9979858398438,
+            690.0360107421875
+          ]
+        },
+        "12. PA Tax Liability. Multiply Line 11 by 3.07%": {
+          "expected": 184200,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            86.53302001953125,
+            556.8880004882812,
+            105.54998779296875
+          ]
+        },
+        "13. Total PA Tax Withheld": {
+          "expected": 240000,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            108.25201416015625,
+            556.8880004882812,
+            127.27099609375
+          ]
+        },
+        "14. Credit from your PA Income Tax Return": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.2619934082031,
+            130.0269775390625,
+            556.4580078125,
+            149.04498291015625
+          ]
+        },
+        "15. Estimated Installment Payments": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            151.49798583984375,
+            556.8880004882812,
+            170.5159912109375
+          ]
+        },
+        "16. Extension Payment": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            173.11798095703125,
+            556.8880004882812,
+            192.135986328125
+          ]
+        },
+        "17. Nonredsident Tax Withheld": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            194.968994140625,
+            556.8880004882812,
+            213.98797607421875
+          ]
+        },
+        "18.Total Estimated Payments and Credits": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            215.8289794921875,
+            556.8880004882812,
+            234.84698486328125
+          ]
+        },
+        "1a. Gross Compensation": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.9230041503906,
+            413.625,
+            555.3909912109375,
+            431.4159851074219
+          ]
+        },
+        "1b. Unreimbursed Employee Business Expenses": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.9230041503906,
+            434.6109924316406,
+            555.3909912109375,
+            452.4020080566406
+          ]
+        },
+        "1c. Net Compensation": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.5429992675781,
+            456.0830078125,
+            555.3909912109375,
+            473.875
+          ]
+        },
+        "2. Interest Income": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.5429992675781,
+            477.40899658203125,
+            555.3909912109375,
+            495.4939880371094
+          ]
+        },
+        "21. Tax Forgiveness Credit": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            282.09600830078125,
+            556.8880004882812,
+            301.114013671875
+          ]
+        },
+        "22. Resident Credit": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            303.2170104980469,
+            556.8880004882812,
+            322.2359924316406
+          ]
+        },
+        "23.Total Other Credits": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            326.4739990234375,
+            556.8880004882812,
+            345.49200439453125
+          ]
+        },
+        "24. Total Payments and Credits": {
+          "expected": 240000,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            347.4599914550781,
+            556.8880004882812,
+            366.4779968261719
+          ]
+        },
+        "25. USE TAX": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            369.31201171875,
+            556.8880004882812,
+            388.33099365234375
+          ]
+        },
+        "26. TAX DUE": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            421.1050109863281,
+            390.6610107421875,
+            557.301025390625,
+            409.67999267578125
+          ]
+        },
+        "27.Penalties and Interest": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            410.75201416015625,
+            556.8880004882812,
+            429.7699890136719
+          ]
+        },
+        "28. TOTAL PAYMENT": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            421.17498779296875,
+            433.2239990234375,
+            557.3709716796875,
+            451.6289978027344
+          ]
+        },
+        "29. OVERPAYMENT": {
+          "expected": 55800,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            455.6730041503906,
+            556.8880004882812,
+            474.6910095214844
+          ]
+        },
+        "3. Dividend  and Capital Gains Distributions Income": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.4930114746094,
+            500.0409851074219,
+            554.9609985351562,
+            517.5390014648438
+          ]
+        },
+        "30. Refund": {
+          "expected": 55800,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            477.3370056152344,
+            556.8880004882812,
+            496.3550109863281
+          ]
+        },
+        "31. Credit": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            498.61700439453125,
+            556.8880004882812,
+            517.635986328125
+          ]
+        },
+        "32. Refund donation line": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            520.281982421875,
+            556.8880004882812,
+            539.2999877929688
+          ]
+        },
+        "33. Refund donation line": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            542.135009765625,
+            556.8880004882812,
+            561.1530151367188
+          ]
+        },
+        "34. Refund donation line": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            563.0339965820312,
+            556.8880004882812,
+            582.052978515625
+          ]
+        },
+        "35. Refund donation line": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            584.886962890625,
+            556.8880004882812,
+            603.905029296875
+          ]
+        },
+        "36. Refund donation line": {
+          "expected": 0,
+          "kind": "money",
+          "page": 1,
+          "rect": [
+            420.6919860839844,
+            606.5050048828125,
+            556.8880004882812,
+            625.5239868164062
+          ]
+        },
+        "4. Net Income or Loss from the Operation of a Business, etc": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.9230041503906,
+            521.260986328125,
+            555.3909912109375,
+            538.43896484375
+          ]
+        },
+        "5. Net Gain or Loss from Sale, etc. of Property": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.92401123046875,
+            542.2249755859375,
+            555.3909912109375,
+            560.6300048828125
+          ]
+        },
+        "6. Net Income or Loss from Rents, etc": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.9230041503906,
+            565.072021484375,
+            555.3909912109375,
+            582.25
+          ]
+        },
+        "7. Estate or Trust income": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.9230041503906,
+            585.0650024414062,
+            555.3909912109375,
+            603.468994140625
+          ]
+        },
+        "8. Gambling and Lottery Winnings": {
+          "expected": 0,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.5429992675781,
+            608.0159912109375,
+            555.3909912109375,
+            625.1939697265625
+          ]
+        },
+        "9. Total PA Taxable Income": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            420.16400146484375,
+            629.3070068359375,
+            555.3909912109375,
+            647.0989990234375
+          ]
+        },
+        "page1_Enter SSN shown first without dashes or spaces": {
+          "expected": "111111111",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            69.8677978515625,
+            115.56097412109375,
+            208.51800537109375,
+            133.96600341796875
+          ]
+        },
+        "page1_Enter five digit School Code from list on pags 42 & 43": {
+          "expected": "00000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            328.0780029296875,
+            380.2049865722656,
+            399.3039855957031,
+            398.6099853515625
+          ]
+        },
+        "page1_Enter five digit Zip Code": {
+          "expected": "18042",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            328.0780029296875,
+            348.3030090332031,
+            399.85699462890625,
+            366.7080078125
+          ]
+        },
+        "page1_Name of School District": {
+          "expected": "DEMO ONLY",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            478.510986328125,
+            371.97601318359375,
+            556.1300048828125,
+            384.2460021972656
+          ]
+        },
+        "page1_Use all caps to enter City or Post Office": {
+          "expected": "LONDON",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            68.56929779052734,
+            348.3030090332031,
+            270.4100036621094,
+            366.7080078125
+          ]
+        },
+        "page1_Use all caps to enter First Line of Address": {
+          "expected": "221B BAKER STREET",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            68.56929779052734,
+            284.5,
+            413.9679870605469,
+            302.90399169921875
+          ]
+        },
+        "page1_Use all caps to enter taxpayer's first name": {
+          "expected": "JOHN",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            68.56929779052734,
+            188.79400634765625,
+            299.85699462890625,
+            207.198974609375
+          ]
+        },
+        "page1_Use all caps to enter taxpayer's last name": {
+          "expected": "WATSON",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            68.56929779052734,
+            156.89300537109375,
+            356.29901123046875,
+            175.2969970703125
+          ]
+        },
+        "page1_Use all caps to enter two character State abbreviation": {
+          "expected": "PA",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            284.5199890136719,
+            348.3030090332031,
+            315.19500732421875,
+            366.7080078125
+          ]
+        },
+        "page1_Your Occupation": {
+          "expected": "TEST STAFF",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            421.5889892578125,
+            396.260009765625,
+            488.0320129394531,
+            409.6830139160156
+          ]
+        },
+        "page2_Enter SSN shown first without dashes or spaces": {
+          "expected": "111111111",
+          "kind": "text",
+          "page": 1,
+          "rect": [
+            120.96800231933594,
+            64.4169921875,
+            259.6189880371094,
+            82.822021484375
+          ]
+        },
+        "page2_Name(s)": {
+          "expected": "JOHN WATSON",
+          "kind": "text",
+          "page": 1,
+          "rect": [
+            296.7879943847656,
+            66.947998046875,
+            555.6829833984375,
+            84.12701416015625
+          ]
+        }
+      },
+      "pages": 2,
+      "path": "samples\\taxpayer-upload\\john-watson-pa-2025-v2\\01-john-watson-2025-pa40-synthetic.pdf",
+      "rendered_field_observations": {
+        "10.  Other Deductions": 0,
+        "11. Adjusted PA Taxable Income": 6000000,
+        "12. PA Tax Liability. Multiply Line 11 by 3.07%": 184200,
+        "13. Total PA Tax Withheld": 240000,
+        "14. Credit from your PA Income Tax Return": 0,
+        "15. Estimated Installment Payments": 0,
+        "16. Extension Payment": 0,
+        "17. Nonredsident Tax Withheld": 0,
+        "18.Total Estimated Payments and Credits": 0,
+        "1a. Gross Compensation": 6000000,
+        "1b. Unreimbursed Employee Business Expenses": 0,
+        "1c. Net Compensation": 6000000,
+        "2. Interest Income": 0,
+        "21. Tax Forgiveness Credit": 0,
+        "22. Resident Credit": 0,
+        "23.Total Other Credits": 0,
+        "24. Total Payments and Credits": 240000,
+        "25. USE TAX": 0,
+        "26. TAX DUE": 0,
+        "27.Penalties and Interest": 0,
+        "28. TOTAL PAYMENT": 0,
+        "29. OVERPAYMENT": 55800,
+        "3. Dividend  and Capital Gains Distributions Income": 0,
+        "30. Refund": 55800,
+        "31. Credit": 0,
+        "32. Refund donation line": 0,
+        "33. Refund donation line": 0,
+        "34. Refund donation line": 0,
+        "35. Refund donation line": 0,
+        "36. Refund donation line": 0,
+        "4. Net Income or Loss from the Operation of a Business, etc": 0,
+        "5. Net Gain or Loss from Sale, etc. of Property": 0,
+        "6. Net Income or Loss from Rents, etc": 0,
+        "7. Estate or Trust income": 0,
+        "8. Gambling and Lottery Winnings": 0,
+        "9. Total PA Taxable Income": 6000000,
+        "page1_Enter SSN shown first without dashes or spaces": "111111111",
+        "page1_Enter five digit School Code from list on pags 42 & 43": "00000",
+        "page1_Enter five digit Zip Code": "18042",
+        "page1_Name of School District": "DEMO ONLY",
+        "page1_Use all caps to enter City or Post Office": "LONDON",
+        "page1_Use all caps to enter First Line of Address": "221B BAKER STREET",
+        "page1_Use all caps to enter taxpayer's first name": "JOHN",
+        "page1_Use all caps to enter taxpayer's last name": "WATSON",
+        "page1_Use all caps to enter two character State abbreviation": "PA",
+        "page1_Your Occupation": "TEST STAFF",
+        "page2_Enter SSN shown first without dashes or spaces": "111111111",
+        "page2_Name(s)": "JOHN WATSON"
+      },
+      "sha256": "24226258d080052095364cdc66d27192b2cec5ca4e8396af452e48910b56f3ac"
+    },
+    {
+      "bytes": 65259,
+      "developer_expected_regions": {
+        "address": {
+          "expected": "221B BAKER STREET\nLONDON, PA 18042",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            206.0009765625,
+            330.20001220703125,
+            276.0009765625
+          ]
+        },
+        "case_reference": {
+          "expected": "FW-PA-JW-2025-V2",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            168.0009765625,
+            330.20001220703125,
+            180.0
+          ]
+        },
+        "employer": {
+          "expected": "FICTIONAL EXAMPLE WORKS (TEST)\n200 SYNTHETIC TEST RD\nDEMO TOWN, PA 00000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            96.0009765625,
+            330.20001220703125,
+            156.00201416015625
+          ]
+        },
+        "employer_id": {
+          "expected": "00-0000000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            72.0,
+            330.20001220703125,
+            83.9990234375
+          ]
+        },
+        "employer_state_id": {
+          "expected": "TEST-PA-000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            65.80000305175781,
+            299.9989929199219,
+            193.39999389648438,
+            311.99798583984375
+          ]
+        },
+        "federal_withholding_cents": {
+          "expected": 720000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            455.6000061035156,
+            72.0,
+            574.0,
+            83.9990234375
+          ]
+        },
+        "first_name": {
+          "expected": "JOHN",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            191.9990234375,
+            171.8000030517578,
+            203.99798583984375
+          ]
+        },
+        "last_name": {
+          "expected": "WATSON",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            173.8000030517578,
+            191.9990234375,
+            308.6000061035156,
+            203.99798583984375
+          ]
+        },
+        "medicare_tax_cents": {
+          "expected": 87000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            454.6000061035156,
+            119.9990234375,
+            574.0,
+            131.99798583984375
+          ]
+        },
+        "medicare_wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            332.20001220703125,
+            119.9990234375,
+            452.6000061035156,
+            131.99798583984375
+          ]
+        },
+        "social_security_tax_cents": {
+          "expected": 372000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            454.6000061035156,
+            96.0009765625,
+            574.0,
+            108.0
+          ]
+        },
+        "social_security_wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            332.20001220703125,
+            96.0009765625,
+            452.6000061035156,
+            108.0
+          ]
+        },
+        "state": {
+          "expected": "PA",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            299.9989929199219,
+            63.79999923706055,
+            311.99798583984375
+          ]
+        },
+        "state_wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            195.39999389648438,
+            299.9989929199219,
+            279.79998779296875,
+            311.99798583984375
+          ]
+        },
+        "state_withholding_cents": {
+          "expected": 240000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            281.79998779296875,
+            299.9989929199219,
+            359.0,
+            311.99798583984375
+          ]
+        },
+        "tax_year": {
+          "expected": "2025",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            289.4410095214844,
+            339.41998291015625,
+            358.5610046386719,
+            364.9079895019531
+          ]
+        },
+        "taxpayer_id": {
+          "expected": "111-11-1111",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            153.1999969482422,
+            47.9990234375,
+            278.79998779296875,
+            59.99798583984375
+          ]
+        },
+        "wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            333.20001220703125,
+            72.0,
+            451.6000061035156,
+            83.9990234375
+          ]
+        }
+      },
+      "pages": 1,
+      "path": "samples\\taxpayer-upload\\john-watson-pa-2025-v2\\02-john-watson-2025-w2-pa-synthetic.pdf",
+      "rendered_field_observations": {
+        "address": "221B BAKER STREET LONDON, PA 18042",
+        "case_reference": "FW-PA-JW-2025-V2",
+        "employer": "FICTIONAL EXAMPLE WORKS (TEST) 200 SYNTHETIC TEST RD DEMO TOWN, PA 00000",
+        "employer_id": "00-0000000",
+        "employer_state_id": "TEST-PA-000",
+        "federal_withholding_cents": 720000,
+        "first_name": "JOHN",
+        "last_name": "WATSON",
+        "medicare_tax_cents": 87000,
+        "medicare_wages_cents": 6000000,
+        "social_security_tax_cents": 372000,
+        "social_security_wages_cents": 6000000,
+        "state": "PA",
+        "state_wages_cents": 6000000,
+        "state_withholding_cents": 240000,
+        "tax_year": "2025",
+        "taxpayer_id": "111-11-1111",
+        "wages_cents": 6000000
+      },
+      "sha256": "f409726e4fba3de1ebc475d9e73838bae952fa31360c0acbbf5a61928eeb1305"
+    }
+  ],
+  "identity_document": "Not revised/included; user's separate PA synthetic DL not checked",
+  "limitations": [
+    "Supplied W2 is2026 layout explicitly adapted, not an official2025 release",
+    "Only local PDF rendering/parsing; no portal upload, OCR/provider/agent execution",
+    "No valid filing, refund entitlement, identity proof or model accuracy assertion",
+    "No model data acquisition, cloud job/training, application edits or old-pack deletion"
+  ],
+  "live_case_or_persona_identity_binding": null,
+  "marking_policy": {
+    "per_page_footer": "SAMPLE \u2014 NOT FOR FILING",
+    "style": "Small neutral footer; no generated warning banner or page border",
+    "year_provenance": "Developer manifest only; original form instructions preserved"
+  },
+  "partition": "held-out synthetic-only end-to-end intake fixture; NOT TRAINING",
+  "regulatory_basis": {
+    "bytes": 883846,
+    "pages": {
+      "1": "2025 rate3.07%",
+      "21": "Line12 tax, line13 documentation if withholding exceeds3.07%",
+      "24": "Line29 overpayment and line30 check refund",
+      "9": "No standard deduction/personal exemptions"
+    },
+    "sha256": "e8996504a4302a65055e697ba6301a3e41a411a4802645a5fc5f653f7538c172",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf"
+  },
+  "script_sha256": "2e573dabd9162a0833a28d64bd8b2668b65e0fe5d9b4dd88c5e33f26b6de4eee",
+  "selected_resident_single_ovals": [
+    {
+      "name": "Residency Status",
+      "page": 0,
+      "rect": [
+        427.2330017089844,
+        142.3709716796875,
+        442.57000732421875,
+        150.96002197265625
+      ]
+    },
+    {
+      "name": "Filing Status",
+      "page": 0,
+      "rect": [
+        427.2330017089844,
+        200.52899169921875,
+        442.57000732421875,
+        209.11798095703125
+      ]
+    }
+  ],
+  "shared_layout_helpers_sha256": "721a84123cf5919450763075ad27bd342cfd1ad5d7aab8968c272ac88528fa89",
+  "signatures": "Intentionally unsigned; no genuine execution claimed",
+  "source_attachments_unchanged": true,
+  "sources": [
+    {
+      "attachment": "bccb536e-a6ff-4c51-8545-09390d5c004d-sample_2025_pa-40.pdf",
+      "original_year": 2025,
+      "sha256": "fcd7648601f3ce5a7a258be49c54aa1c604e1c61c1fe9175351451ac6087d8b3"
+    },
+    {
+      "adaptation": "Explicitly authorized2025 synthetic year; source layout remains2026",
+      "attachment": "5e844dc9-f4da-4cc8-beee-1fb6c092bca6-Sample_W2.pdf",
+      "original_year": 2026,
+      "selected_copy": "upper employee/state Copy2 only",
+      "sha256": "61eca7c81f16d3965819fe1f31be4fe68c1b2887a81f51172f1d2ed2b2b9f087",
+      "source_page": 8
+    }
+  ]
+}

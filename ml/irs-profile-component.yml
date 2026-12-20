@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: filewize_irs_aggregate_profile
+version: '1'
+display_name: Profile admitted IRS aggregate snapshot
+description: Pure-input profiling; no network acquisition, training, labels or claim assessment.
+is_deterministic: true
+code: azureml:/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.MachineLearningServices/workspaces/${ML_WORKSPACE_NAME}/codes/filewize_irs_aggregate_profile_code/versions/1
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/58
+inputs:
+  snapshot:
+    type: uri_file
+  expected_sha256:
+    type: string
+outputs:
+  profile:
+    type: uri_folder
+command: >-
+  python profile.py
+  --input "${{inputs.snapshot}}"
+  --expected-sha256 "${{inputs.expected_sha256}}"
+  --output "${{outputs.profile}}"
+  --environment "azureml://registries/azureml/environments/sklearn-1.5/versions/58"

@@ -1,0 +1,5 @@
+description: Read-only Pennsylvania personal income tax reference search for the TaxPayer Help Agent
+tools:
+  - type: file_search
+    # Replace with the vector store created from data/pa-reference/corpus (form vs_...).
+    vector_store_ids: ["<VECTOR_STORE_ID>"]

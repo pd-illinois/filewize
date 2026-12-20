@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
+name: filewize_irs2023_al_aggregate
+version: sha256-c7f4bf72da8a1c3b0cfc1494b9923aa1cac224f3
+type: uri_file
+description: Admitted public IRS 2023 Alabama ZIP/AGI aggregates; not individual filings or fraud labels.
+path: azureml://datastores/admitted_raw/paths/irs-soi/2023/al/c7f4bf72da8a1c3b0cfc1494b9923aa1cac224f3ffa1a80be447673a50b5e695/irs2023-al-aggregate-snapshot.csv
+tags:
+  source: IRS-SOI-2023-ZIP-AGI
+  source_sha256: c7f4bf72da8a1c3b0cfc1494b9923aa1cac224f3ffa1a80be447673a50b5e695
+  classification: public-aggregate
+  scope: Alabama-bounded-pilot

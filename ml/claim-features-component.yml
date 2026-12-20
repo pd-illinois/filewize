@@ -1,0 +1,18 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: filewize_claim_scenario_features
+version: '1'
+description: Local-validated scenario engineering only; Code asset registration and any cloud run require separate approval.
+is_deterministic: true
+code: azureml:/subscriptions/${AZURE_SUBSCRIPTION_ID}/resourceGroups/${AZURE_RESOURCE_GROUP}/providers/Microsoft.MachineLearningServices/workspaces/${ML_WORKSPACE_NAME}/codes/filewize_claim_features_code/versions/1
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/58
+inputs:
+  aggregate_profile:
+    type: uri_file
+outputs:
+  dataset:
+    type: uri_folder
+command: >-
+  python pipeline.py
+  --aggregate-profile "${{inputs.aggregate_profile}}"
+  --output "${{outputs.dataset}}/pilot"

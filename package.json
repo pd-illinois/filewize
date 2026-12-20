@@ -1,0 +1,18 @@
+{
+  "name": "filewize-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/portal", "apps/examiner"],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/portal",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:postgres": "node tools/postgres-test.mjs",
+    "contracts": "uv run --no-sync filewize schema && openapi-typescript contracts/openapi.json -o apps/portal/src/api.generated.ts"
+  },
+  "devDependencies": {
+    "embedded-postgres": "17.11.0-beta.19",
+    "jsonschema": "1.5.0",
+    "openapi-typescript": "7.13.0"
+  }
+}

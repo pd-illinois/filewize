@@ -1,0 +1,500 @@
+{
+  "audience": "DEVELOPER ONLY: keep this manifest/expected values out of agent uploads",
+  "authoring_runtime": {
+    "pymupdf": "1.28.2"
+  },
+  "basis": "New explicitly authored coherent case, NOT renamed/joined public persons",
+  "case": {
+    "case_reference": "FW-DEMO-JW-2025-V1",
+    "city_state_zip": "Fictional City, ZZ 00000",
+    "employer": "Fictional Example Works (DEMO)",
+    "employer_id": "00-0000000",
+    "employer_street": "200 Synthetic Example Road",
+    "federal_withholding_cents": 720000,
+    "jurisdiction": "Filewize Demo Territory (fictional)",
+    "jurisdiction_code": "ZZ",
+    "medicare_tax_cents": 87000,
+    "name": "John Watson",
+    "social_security_tax_cents": 372000,
+    "specimen_id": "DEMO-NOT-ID-JW-001",
+    "state_deduction_cents": 1500000,
+    "state_refund_cents": 60000,
+    "state_tax_cents": 180000,
+    "state_taxable_cents": 4500000,
+    "state_withholding_cents": 240000,
+    "street": "100 Demo Test Lane",
+    "tax_year": "2025",
+    "taxpayer_id": "000-00-0000",
+    "version": "john-watson-upload-2025-v1",
+    "wages_cents": 6000000
+  },
+  "completion_verification": {
+    "actual_upload_files": "Exactly three PDFs, with page counts 1 / 1 / 2",
+    "independent_parser": "pypdf6.14.2 strict mode: headers/pages/text/hashes verified; no interactive fields, annotations or OpenAction",
+    "rendered_values": "All declared extraction rectangles read back; name/address/invalid ID/wages/withholding and illustrative refund arithmetic agree",
+    "visual_review": "All four rendered pages inspected at 1.5x; core values readable, all pages conspicuously synthetic/nonfiling or not-valid-ID",
+    "focused_pdf_tests": "4 passed in the installed local PDF-authoring environment",
+    "prior_ml_regressions": "41 passed in project Python3.13 environment; optional PDF-test module explicitly skipped there because authoring libraries are separate",
+    "publication": "Repo files linked for coordinator display; no Library attachment copies created",
+    "actual_ingestion": "NOT executed: portal acceptance, uploaded evidence, OCR/provider/agent execution remain unverified"
+  },
+  "expected_observations": [
+    "Authored USD wages60000, state withholding2400, illustrative tax1800/refund600",
+    "All-zero tax identifiers and ZZ/00000 are intentionally invalid",
+    "SpecimenID front/back match; NOT identity proof, real ID or an ownership label",
+    "No adjudicated fraud label, model probability or authority to release holds"
+  ],
+  "files": [
+    {
+      "bytes": 9107,
+      "developer_expected_regions": {
+        "address": {
+          "expected": "100 Demo Test Lane\nFictional City, ZZ 00000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            47,
+            254,
+            550,
+            287
+          ]
+        },
+        "name": {
+          "expected": "John Watson",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            47,
+            180,
+            400,
+            200
+          ]
+        },
+        "state_deduction_cents": {
+          "expected": 1500000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            448,
+            407,
+            567,
+            431
+          ]
+        },
+        "state_refund_cents": {
+          "expected": 60000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            448,
+            551,
+            567,
+            575
+          ]
+        },
+        "state_tax_cents": {
+          "expected": 180000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            448,
+            479,
+            567,
+            503
+          ]
+        },
+        "state_taxable_cents": {
+          "expected": 4500000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            448,
+            443,
+            567,
+            467
+          ]
+        },
+        "state_withholding_cents": {
+          "expected": 240000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            448,
+            515,
+            567,
+            539
+          ]
+        },
+        "taxpayer_id": {
+          "expected": "000-00-0000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            47,
+            217,
+            300,
+            237
+          ]
+        },
+        "wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            448,
+            371,
+            567,
+            395
+          ]
+        }
+      },
+      "pages": 1,
+      "path": "samples\\taxpayer-upload\\john-watson-2025-v1\\01-john-watson-2025-demo-state-return.pdf",
+      "rendered_field_observations": {
+        "address": "100 Demo Test Lane Fictional City, ZZ 00000",
+        "name": "John Watson",
+        "state_deduction_cents": 1500000,
+        "state_refund_cents": 60000,
+        "state_tax_cents": 180000,
+        "state_taxable_cents": 4500000,
+        "state_withholding_cents": 240000,
+        "taxpayer_id": "000-00-0000",
+        "wages_cents": 6000000
+      },
+      "sha256": "0f75b1e1f41eae31d0092ca3888734facfa77fd42628e3d05b14a2f3af93bb7d"
+    },
+    {
+      "bytes": 35976,
+      "developer_expected_regions": {
+        "address": {
+          "expected": "100 Demo Test Lane\nFictional City, ZZ 00000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            206.0009765625,
+            330.20001220703125,
+            276.0009765625
+          ]
+        },
+        "case_reference": {
+          "expected": "FW-DEMO-JW-2025-V1",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            168.0009765625,
+            330.20001220703125,
+            180.0
+          ]
+        },
+        "employer": {
+          "expected": "Fictional Example Works (DEMO)\n200 Synthetic Example Road\nFictional City, ZZ 00000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            96.0009765625,
+            330.20001220703125,
+            156.00201416015625
+          ]
+        },
+        "employer_id": {
+          "expected": "00-0000000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            72.0,
+            330.20001220703125,
+            83.9990234375
+          ]
+        },
+        "employer_state_id": {
+          "expected": "DEMO-EMP-000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            65.80000305175781,
+            299.9989929199219,
+            193.39999389648438,
+            311.99798583984375
+          ]
+        },
+        "federal_withholding_cents": {
+          "expected": 720000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            455.6000061035156,
+            72.0,
+            574.0,
+            83.9990234375
+          ]
+        },
+        "first_name": {
+          "expected": "John",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            191.9990234375,
+            171.8000030517578,
+            203.99798583984375
+          ]
+        },
+        "jurisdiction_code": {
+          "expected": "ZZ",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            38.0,
+            299.9989929199219,
+            63.79999923706055,
+            311.99798583984375
+          ]
+        },
+        "last_name": {
+          "expected": "Watson",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            173.8000030517578,
+            191.9990234375,
+            308.6000061035156,
+            203.99798583984375
+          ]
+        },
+        "medicare_tax_cents": {
+          "expected": 87000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            454.6000061035156,
+            119.9990234375,
+            574.0,
+            131.99798583984375
+          ]
+        },
+        "medicare_wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            332.20001220703125,
+            119.9990234375,
+            452.6000061035156,
+            131.99798583984375
+          ]
+        },
+        "social_security_tax_cents": {
+          "expected": 372000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            454.6000061035156,
+            96.0009765625,
+            574.0,
+            108.0
+          ]
+        },
+        "social_security_wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            332.20001220703125,
+            96.0009765625,
+            452.6000061035156,
+            108.0
+          ]
+        },
+        "state_wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            195.39999389648438,
+            299.9989929199219,
+            279.79998779296875,
+            311.99798583984375
+          ]
+        },
+        "state_withholding_cents": {
+          "expected": 240000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            281.79998779296875,
+            299.9989929199219,
+            359.0,
+            311.99798583984375
+          ]
+        },
+        "taxpayer_id": {
+          "expected": "000-00-0000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            153.1999969482422,
+            47.9990234375,
+            278.79998779296875,
+            59.99798583984375
+          ]
+        },
+        "wages_cents": {
+          "expected": 6000000,
+          "kind": "money",
+          "page": 0,
+          "rect": [
+            333.20001220703125,
+            72.0,
+            451.6000061035156,
+            83.9990234375
+          ]
+        }
+      },
+      "pages": 1,
+      "path": "samples\\taxpayer-upload\\john-watson-2025-v1\\02-john-watson-2025-w2-state-copy.pdf",
+      "rendered_field_observations": {
+        "address": "100 Demo Test Lane Fictional City, ZZ 00000",
+        "case_reference": "FW-DEMO-JW-2025-V1",
+        "employer": "Fictional Example Works (DEMO) 200 Synthetic Example Road Fictional City, ZZ 00000",
+        "employer_id": "00-0000000",
+        "employer_state_id": "DEMO-EMP-000",
+        "federal_withholding_cents": 720000,
+        "first_name": "John",
+        "jurisdiction_code": "ZZ",
+        "last_name": "Watson",
+        "medicare_tax_cents": 87000,
+        "medicare_wages_cents": 6000000,
+        "social_security_tax_cents": 372000,
+        "social_security_wages_cents": 6000000,
+        "state_wages_cents": 6000000,
+        "state_withholding_cents": 240000,
+        "taxpayer_id": "000-00-0000",
+        "wages_cents": 6000000
+      },
+      "sha256": "dbeaf53a4e54a9dacb1e3b72414c6339818d44a1dc6adf67b5403a6c6b60c35d"
+    },
+    {
+      "bytes": 8703,
+      "developer_expected_regions": {
+        "address": {
+          "expected": "100 Demo Test Lane\nFictional City, ZZ 00000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            205,
+            281,
+            556,
+            322
+          ]
+        },
+        "back_address": {
+          "expected": "100 Demo Test Lane\nFictional City, ZZ 00000",
+          "kind": "text",
+          "page": 1,
+          "rect": [
+            56,
+            347,
+            556,
+            393
+          ]
+        },
+        "back_name": {
+          "expected": "John Watson",
+          "kind": "text",
+          "page": 1,
+          "rect": [
+            56,
+            256,
+            556,
+            285
+          ]
+        },
+        "back_specimen_id": {
+          "expected": "DEMO-NOT-ID-JW-001",
+          "kind": "text",
+          "page": 1,
+          "rect": [
+            56,
+            302,
+            556,
+            329
+          ]
+        },
+        "name": {
+          "expected": "John Watson",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            205,
+            239,
+            556,
+            274
+          ]
+        },
+        "specimen_id": {
+          "expected": "DEMO-NOT-ID-JW-001",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            205,
+            370,
+            556,
+            395
+          ]
+        },
+        "taxpayer_id": {
+          "expected": "000-00-0000",
+          "kind": "text",
+          "page": 0,
+          "rect": [
+            55,
+            442,
+            400,
+            468
+          ]
+        }
+      },
+      "pages": 2,
+      "path": "samples\\taxpayer-upload\\john-watson-2025-v1\\03-john-watson-specimen-id-front-back.pdf",
+      "rendered_field_observations": {
+        "address": "100 Demo Test Lane Fictional City, ZZ 00000",
+        "back_address": "100 Demo Test Lane Fictional City, ZZ 00000",
+        "back_name": "John Watson",
+        "back_specimen_id": "DEMO-NOT-ID-JW-001",
+        "name": "John Watson",
+        "specimen_id": "DEMO-NOT-ID-JW-001",
+        "taxpayer_id": "000-00-0000"
+      },
+      "sha256": "4901caafe0e6cc2c9c90de6f633bb68f73183366fa87eed88d1c05cb4f520ec9"
+    }
+  ],
+  "limitations": [
+    "Portal acceptance, OCR extraction, agent execution and model accuracy NOT tested",
+    "No cloud upload/job/training; local render/extraction checks only",
+    "Do not upload this manifest or review PNGs; upload ONLY the three PDFs",
+    "Synthetic-only test project: never real human taxpayer documents"
+  ],
+  "live_case_or_persona_identity_binding": null,
+  "partition": "held-out end-to-end intake fixtures; EXCLUDED FROM TRAINING",
+  "script_sha256": "721a84123cf5919450763075ad27bd342cfd1ad5d7aab8968c272ac88528fa89",
+  "source": {
+    "acquisition": "previously approved",
+    "copy": "Copy2 employee state/city/local tax return",
+    "custom_layouts": "State return and specimenID authored by Filewize; no real jurisdiction",
+    "no_link_to_other_datasets": "No IRS aggregate/IDNet/scenario JSON/person-row linkage",
+    "rights": "IRS employee-created content; requested credit; no endorsement",
+    "rights_url": "https://www.irs.gov/about-irs/use-of-content-from-irsgov",
+    "sha256": "6a52ad63693de54220a3326b22c4d0fb34f4c25084366537087312975a55ae96",
+    "source_page": 8,
+    "url": "https://www.irs.gov/pub/irs-prior/fw2--2025.pdf"
+  },
+  "upload_order": [
+    "01-john-watson-2025-demo-state-return.pdf",
+    "02-john-watson-2025-w2-state-copy.pdf",
+    "03-john-watson-specimen-id-front-back.pdf"
+  ]
+}

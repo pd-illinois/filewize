@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "filewize-fraud-scoring-ml"
+version = "0.1.0"
+description = "Synthetic tax fraud scoring research and Azure ML workflows"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "faker>=37,<40",
+  "numpy>=2,<3",
+  "pandas>=2.2,<4",
+  "pyarrow>=20,<25",
+  "psycopg[binary]>=3.2,<4",
+  "scikit-learn>=1.6,<2",
+]
+
+[project.optional-dependencies]
+azureml = [
+  "azure-ai-ml>=1.30,<2",
+  "azure-identity>=1.25,<2",
+  "azureml-mlflow>=1.62,<2",
+  "joblib>=1.4,<2",
+  "mlflow>=3,<4",
+]
+ieee-cis = ["kaggle>=1.7,<2"]
+
+[dependency-groups]
+dev = [
+  "pytest>=9,<10",
+  "ruff>=0.14,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fraud_scoring"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

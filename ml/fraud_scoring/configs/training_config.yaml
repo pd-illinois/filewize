@@ -1,0 +1,35 @@
+schema_version: tax-fraud-training-v1
+data_scope: synthetic_demo_only
+target_column: fraud_label
+feature_schema_version: tax-fraud-features-v1
+splitting:
+  method: connected_components
+  group_columns: [taxpayer_group_id, device_group_id]
+  train_fraction: 0.6
+  validation_fraction: 0.2
+  test_fraction: 0.2
+  random_state: 42
+  telemetry_complete: false
+threshold:
+  selection_data: validation
+  objective: maximum_f1
+  tie_break: higher_threshold
+local_reference_model:
+  estimator: HistGradientBoostingClassifier
+  class_weight: balanced
+  learning_rate: 0.08
+  l2_regularization: 1.0
+  max_iter: 120
+  max_leaf_nodes: 31
+  min_samples_leaf: 40
+azureml_automl:
+  task: classification
+  primary_metric: AUC_weighted
+  enable_model_explainability: true
+  enable_vote_ensemble: false
+  enable_stack_ensemble: false
+  timeout_minutes: 120
+  trial_timeout_minutes: 15
+  max_trials: 10
+  enable_early_termination: true
+  submission_requires_explicit_compute_and_upload_approval: true

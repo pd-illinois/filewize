@@ -1,0 +1,17 @@
+{
+  "displayName": "filewize-v2-portal-spa",
+  "signInAudience": "AzureADMyOrg",
+  "tags": ["filewize-v2", "synthetic-only"],
+  "notes": "Local synthetic taxpayer portal; authorization code/PKCE, no client secret.",
+  "spa": { "redirectUris": ["http://localhost:5173"] },
+  "web": {
+    "implicitGrantSettings": {
+      "enableAccessTokenIssuance": false,
+      "enableIdTokenIssuance": false
+    }
+  },
+  "isFallbackPublicClient": false,
+  "requiredResourceAccess": [],
+  "passwordCredentials": [],
+  "keyCredentials": []
+}

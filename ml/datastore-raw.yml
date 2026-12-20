@@ -1,0 +1,7 @@
+$schema: https://azuremlschemas.azureedge.net/latest/azureBlob.schema.json
+name: admitted_raw
+type: azure_blob
+account_name: ${ML_STORAGE_NAME}
+container_name: admitted-raw
+protocol: https
+description: Admitted checksum-pinned public inputs; compute has reader access only.

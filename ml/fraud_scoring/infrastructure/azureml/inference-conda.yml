@@ -1,0 +1,23 @@
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.19
+  - libgomp=15.2.0
+  - cmake=3.31.8
+  - cxx-compiler=2.0.0
+  - make=4.4.1
+  - sysroot_linux-64=2.17
+  - pip
+  - pip:
+      - azureml-automl-runtime==1.61.0
+      - azureml-defaults==1.61.0
+      - azureml-inference-server-http==1.5.1
+      - mlflow==2.16.2
+      - numpy==1.23.5
+      - onnx==1.17.0
+      - pandas==1.5.3
+      - scikit-learn==1.5.1
+      - setuptools==78.1.1
+      # The published 1.5.2 Linux wheel declares a CPython 3.9-only ABI.
+      - --no-binary=xgboost
+      - xgboost==1.5.2

@@ -1,0 +1,478 @@
+{
+  "$defs": {
+    "CaseState": {
+      "enum": [
+        "Submitted",
+        "Assessing",
+        "AwaitingTaxpayer",
+        "NeedsExaminerReview",
+        "DecisionRecorded",
+        "ExecutionPending",
+        "HoldReleased",
+        "Held"
+      ],
+      "title": "CaseState",
+      "type": "string"
+    },
+    "ClaimInformation": {
+      "additionalProperties": false,
+      "properties": {
+        "full_name": {
+          "maxLength": 160,
+          "minLength": 2,
+          "pattern": "\\S",
+          "title": "Full Name",
+          "type": "string"
+        },
+        "address": {
+          "maxLength": 500,
+          "minLength": 5,
+          "pattern": "\\S",
+          "title": "Address",
+          "type": "string"
+        },
+        "total_income_cents": {
+          "maximum": 100000000000,
+          "minimum": 0,
+          "title": "Total Income Cents",
+          "type": "integer"
+        },
+        "state_refund_cents": {
+          "maximum": 100000000,
+          "minimum": 0,
+          "title": "State Refund Cents",
+          "type": "integer"
+        },
+        "tax_year": {
+          "maximum": 2030,
+          "minimum": 2020,
+          "title": "Tax Year",
+          "type": "integer"
+        },
+        "date_of_birth": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Of Birth"
+        }
+      },
+      "required": [
+        "full_name",
+        "address",
+        "total_income_cents",
+        "state_refund_cents",
+        "tax_year"
+      ],
+      "title": "ClaimInformation",
+      "type": "object"
+    },
+    "DocumentType": {
+      "enum": [
+        "w2",
+        "pa40",
+        "driver_license"
+      ],
+      "title": "DocumentType",
+      "type": "string"
+    },
+    "ExaminerSubmission": {
+      "additionalProperties": false,
+      "properties": {
+        "case": {
+          "$ref": "#/$defs/TaxpayerCase"
+        },
+        "examiner_id": {
+          "format": "uuid",
+          "title": "Examiner Id",
+          "type": "string"
+        },
+        "confirmed_information": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimInformation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_refund_cents": {
+          "title": "Requested Refund Cents",
+          "type": "integer"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/SubmissionDocument"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "notify": {
+          "default": true,
+          "title": "Notify",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case",
+        "examiner_id",
+        "confirmed_information",
+        "requested_refund_cents",
+        "documents"
+      ],
+      "title": "ExaminerSubmission",
+      "type": "object"
+    },
+    "SubmissionDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "format": "uuid",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "document_type": {
+          "$ref": "#/$defs/DocumentType"
+        },
+        "content_type": {
+          "enum": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg"
+          ],
+          "title": "Content Type",
+          "type": "string"
+        },
+        "size_bytes": {
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "scan_status": {
+          "const": "not_scanned",
+          "default": "not_scanned",
+          "title": "Scan Status",
+          "type": "string"
+        },
+        "synthetic": {
+          "const": true,
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "taxpayer_id": {
+          "format": "uuid",
+          "title": "Taxpayer Id",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "document_type",
+        "content_type",
+        "size_bytes",
+        "taxpayer_id",
+        "content_sha256"
+      ],
+      "title": "SubmissionDocument",
+      "type": "object"
+    },
+    "SupervisorAction": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "format": "uuid",
+          "title": "Request Id",
+          "type": "string"
+        },
+        "expected_record_version": {
+          "minimum": 1,
+          "title": "Expected Record Version",
+          "type": "integer"
+        },
+        "action": {
+          "enum": [
+            "escalate",
+            "review",
+            "return",
+            "resolve",
+            "reassign"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "reason_code": {
+          "enum": [
+            "workload_balance",
+            "examiner_unavailable",
+            "assessment_exception",
+            "evidence_question",
+            "policy_question",
+            "follow_up"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 5,
+          "pattern": "\\S",
+          "title": "Reason",
+          "type": "string"
+        },
+        "target_examiner_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Examiner Id"
+        },
+        "escalation_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Escalation Id"
+        },
+        "expected_escalation_version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Escalation Version"
+        }
+      },
+      "required": [
+        "request_id",
+        "expected_record_version",
+        "action",
+        "reason_code",
+        "reason"
+      ],
+      "title": "SupervisorAction",
+      "type": "object"
+    },
+    "SupervisorCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "format": "uuid",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "format": "uuid",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "actor_role": {
+          "enum": [
+            "Supervisor",
+            "Examiner"
+          ],
+          "title": "Actor Role",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        },
+        "intent": {
+          "$ref": "#/$defs/SupervisorAction"
+        }
+      },
+      "required": [
+        "project_id",
+        "case_id",
+        "actor_id",
+        "actor_role",
+        "created_at",
+        "expires_at",
+        "intent"
+      ],
+      "title": "SupervisorCommand",
+      "type": "object"
+    },
+    "SupervisorSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "format": "uuid",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "submission": {
+          "$ref": "#/$defs/ExaminerSubmission"
+        },
+        "examiner_name": {
+          "title": "Examiner Name",
+          "type": "string"
+        },
+        "operational_deadline": {
+          "format": "date-time",
+          "title": "Operational Deadline",
+          "type": "string"
+        },
+        "assignment_follow_up": {
+          "title": "Assignment Follow Up",
+          "type": "boolean"
+        },
+        "escalations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Escalations",
+          "type": "array"
+        },
+        "history": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "History",
+          "type": "array"
+        },
+        "assessments": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Assessments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "submission",
+        "examiner_name",
+        "operational_deadline",
+        "assignment_follow_up",
+        "escalations",
+        "history"
+      ],
+      "title": "SupervisorSnapshot",
+      "type": "object"
+    },
+    "TaxpayerCase": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "case_id": {
+          "format": "uuid",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "synthetic_reference": {
+          "title": "Synthetic Reference",
+          "type": "string"
+        },
+        "claim_reference": {
+          "title": "Claim Reference",
+          "type": "string"
+        },
+        "tax_year": {
+          "title": "Tax Year",
+          "type": "integer"
+        },
+        "submitted_at": {
+          "format": "date-time",
+          "title": "Submitted At",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/CaseState"
+        },
+        "record_version": {
+          "title": "Record Version",
+          "type": "integer"
+        },
+        "delivery": {
+          "enum": [
+            "pending",
+            "published",
+            "expired"
+          ],
+          "title": "Delivery",
+          "type": "string"
+        },
+        "next_step": {
+          "title": "Next Step",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "synthetic_reference",
+        "claim_reference",
+        "tax_year",
+        "submitted_at",
+        "state",
+        "record_version",
+        "delivery",
+        "next_step",
+        "updated_at"
+      ],
+      "title": "TaxpayerCase",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/SupervisorCommand"
+    },
+    {
+      "$ref": "#/$defs/SupervisorSnapshot"
+    }
+  ]
+}
