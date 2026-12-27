@@ -11,7 +11,7 @@ ARG VITE_API_SCOPE
 RUN test -n "$VITE_TENANT_ID" && test -n "$VITE_PORTAL_CLIENT_ID" && test -n "$VITE_API_SCOPE" \
     && VITE_API_URL=/ npm run build --workspace apps/portal
 
-FROM docker.io/library/python:3.13-slim-bookworm
+FROM docker.io/library/python:3.15-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 COPY pyproject.toml ./
